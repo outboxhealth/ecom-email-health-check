@@ -30,6 +30,18 @@ the background loading of the report (the AJAX path added in PR #104; only the P
 WordPress 5.0, PHP 7.4 (only PHP 8.5 was run) and `WC requires at least: 8.0` are conservative claims that
 were never run.
 
+## WordPress 7.2 (2026-12-21)
+
+Plugin Check began failing with `outdated_tested_upto_header` because WordPress 7.2 became the current version, so `Tested up to` moved from 7.1 to 7.2. This was a **reduced run**, not the full recipe:
+
+| Component | Version | Result |
+|---|---|---|
+| WordPress | 7.2 | `wp ehc check`: all 9 checks ran; `wp ehc log` ran; the report rendered through PHP (`ecehc_sync=1`) with the Fix-first card |
+| WooCommerce | 11.3.2 (present on the dev site) | the WooCommerce checks ran; a processing-order email was logged with source WooCommerce, type `customer_processing_order` and its order id (the send failed only because the CLI has no sendmail); the plugin is listed as compatible with `custom_order_tables` |
+| PHP | 8.5 | no notices or deprecations from the plugin (the only notice was WooCommerce's own early translation load); `php tests/run.php`: 720 assertions, 0 failed |
+
+Method: a throwaway site (own database and `ecehctmp_` prefix, own folder, both deleted afterwards) with the WordPress 7.2 files from the dev site, WooCommerce 11.3.2 and the plugin built from `develop`. Not run: the real wp-admin screens in a browser, HPOS orders created in bulk, Plugin Check beyond CI, multisite. `WC tested up to` (11.2) was **not** changed: WooCommerce 11.3.2 was only partly exercised.
+
 ## 1.11.0 release prep (2026-11-18)
 
 The full recipe above was **not** repeated for 1.11.0, so `Tested up to` (7.1) and `WC tested up to` (11.2) were not changed. What did run: `php tests/run.php`, `php -l`, CI (PHP 7.4, 8.2, 8.4 and Plugin Check), and QA of both new features on the local site (WordPress 7.1.4, WooCommerce active, PHP 8.5.4) through the admin UI and filters. The real reverse DNS (PTR) and NS lookups were not exercised there because the local server IP is private and the mail domain has no NS records.
