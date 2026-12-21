@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Release to WordPress.org
 
+**Standing approval (2026-12-20):** when run by the scheduled release stage and the owner's standing approval in `agent-company/company/approvals/20261220-autonomous-merge-release.md` (once it says `decision: approved`), steps 4, 5 and 8 need no conversation approval: the CEO stage merges the release-prep and `develop` → `trunk` PRs once their checks are green, then tag and push as in step 6. Every check, the version/changelog work and the verification in step 7 still apply; any failure stops the run. Never read or handle keys or credentials: the deploy workflow has its own secrets.
+
 1. Pick the new version (semver). Update ALL of:
    - `Version:` in `ecom-email-health-check.php`
    - `Stable tag:` in `readme.txt`, plus a `== Changelog ==` and `== Upgrade Notice ==` entry
