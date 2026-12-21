@@ -4,7 +4,7 @@ Tags: woocommerce, email log, deliverability, dkim, dmarc
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.11.0
+Stable tag: 1.11.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -172,6 +172,9 @@ The "Reverse DNS (PTR)" check asks your server's own DNS resolver for the revers
 
 == Upgrade Notice ==
 
+= 1.11.1 =
+Documentation and compatibility update, tested with WordPress 7.2. No code changes and no new requests; no data leaves your site.
+
 = 1.11.0 =
 The fix panel now names your web host and your DNS provider and says where to add records. It makes two more DNS lookups (your server's IP, your domain's name servers), only when a panel is shown, saved about 6 hours. Nothing is sent to us.
 
@@ -212,6 +215,12 @@ Adds DKIM and DMARC checks and smarter SPF validation. Removes links to a discon
 The health report no longer sends an email each time it loads. Send a test email to see the "Basic Email Functionality" result. Requires PHP 7.4+.
 
 == Changelog ==
+
+= 1.11.1 =
+
+* Docs: the readme now says that warnings, not only failures, and the Reverse DNS (PTR) check get a "How to fix this" panel, which parts of the panel include a copy-paste DNS record (SPF and DMARC) and that the DKIM panel says where to generate the record.
+* Docs: External services now says the blacklist and reverse DNS lookups run whenever the checks run (report, Site Health, `wp ehc check`, `ecehc_run_checks()`), and that they are skipped on the command line unless the IP is set with the `ecehc_server_ip` filter.
+* Compatibility: tested up to WordPress 7.2.
 
 = 1.11.0 =
 
