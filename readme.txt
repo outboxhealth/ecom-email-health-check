@@ -4,7 +4,7 @@ Tags: woocommerce, email log, deliverability, dkim, dmarc
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.11.1
+Stable tag: 1.11.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,9 @@ The "Reverse DNS (PTR)" check asks your server's own DNS resolver for the revers
 
 == Upgrade Notice ==
 
+= 1.11.2 =
+Clearer wording on what the Email Log can and cannot show. No code changes and no new requests; no data leaves your site.
+
 = 1.11.1 =
 Documentation and compatibility update, tested with WordPress 7.2. No code changes and no new requests; no data leaves your site.
 
@@ -216,6 +219,10 @@ Adds DKIM and DMARC checks and smarter SPF validation. Removes links to a discon
 The health report no longer sends an email each time it loads. Send a test email to see the "Basic Email Functionality" result. Requires PHP 7.4+.
 
 == Changelog ==
+
+= 1.11.2 =
+
+* Docs: the Email Log screen and the readme now say that mail that skips `wp_mail()`, or that another plugin takes over before WordPress sends it, may not appear in the log, and no longer imply that every email is logged.
 
 = 1.11.1 =
 
