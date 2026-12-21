@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Email Health Check & Log for WooCommerce – SPF, DKIM, DMARC & Alerts 1.11.1\n"
+"Project-Id-Version: Email Health Check & Log for WooCommerce – SPF, DKIM, DMARC & Alerts 1.11.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ecom-email-health-check\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -974,6 +974,10 @@ msgstr ""
 
 #: views/email-log.php:44
 msgid "\"Accepted\" means WordPress handed the email to your mail system without an error. It does not prove the email was delivered. Entries are kept for a short time (7 days by default), and only a partly hidden recipient address is stored, never the message."
+msgstr ""
+
+#: views/email-log.php:45
+msgid "Mail that skips WordPress's wp_mail() function, or that another plugin takes over before WordPress sends it, may not appear in this log."
 msgstr ""
 
 #: views/email-log.php:50
