@@ -42,6 +42,7 @@ $ecehc_base_url = add_query_arg(
 
 		<p class="description ecehc-log-note">
 			<?php esc_html_e( '"Accepted" means WordPress handed the email to your mail system without an error. It does not prove the email was delivered. Entries are kept for a short time (7 days by default), and only a partly hidden recipient address is stored, never the message.', 'ecom-email-health-check' ); ?>
+			<?php esc_html_e( 'Mail that skips WordPress\'s wp_mail() function, or that another plugin takes over before WordPress sends it, may not appear in this log.', 'ecom-email-health-check' ); ?>
 		</p>
 
 		<div class="ecehc-stats">
