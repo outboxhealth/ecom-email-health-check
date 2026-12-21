@@ -17,7 +17,7 @@ Namespace `CodeSir\EmailHealthCheck`, PSR-4 autoloaded from `includes/` (autoloa
 - `develop` is the default branch. Every feature/fix branch (`fix/<n>-slug`, `feature/slug`) is branched from `develop` and PR'd into `develop`. Merged branches are auto-deleted by the repo setting.
 - `trunk` is the released state (WordPress.org). Releases happen only by opening a PR `develop` → `trunk`, then tagging the merge commit on `trunk` (tag push triggers the deploy workflow).
 - Version bump, changelog and `Tested up to` go in a release-prep PR into `develop` before the `develop` → `trunk` PR.
-- Never push directly to `trunk`; never tag or push tags without explicit user approval.
+- Never push directly to `trunk`; never tag or push tags without approval: the user's explicit yes, or, for the scheduled release stage only, the owner's standing approval in `agent-company/company/approvals/20261220-autonomous-merge-release.md` (once it says `decision: approved`) (every two weeks, direct to WordPress.org; rollback is the owner's).
 
 ## Conventions
 - WP coding standards: tabs, Yoda-ish spacing `( $x )`, `array()` syntax, namespaced PSR-4 classes (`ecehc_` prefix for globals/hooks/options).
@@ -34,7 +34,7 @@ Plugin header `Version`, the `ECEHC_VERSION` constant, and `readme.txt` `Stable 
 - Skill `ship-issue <n>`: one issue to a merged PR into `develop` (implement, gates, three review layers, QA, fix loop). Never releases.
 - Skill `plan-features`: competitors + our issues + the Pro repo (`docs/pro-alignment.md`, `docs/competitors.md`) to a now/next/later plan and GitHub issues. Tracker numbers stay private.
 - Learning loop: `ship-issue` ends with a retrospective that proposes lessons for `docs/lessons.md` in a separate PR a person merges (never auto-merged); `wp-plugin-dev` reads that file; repeated lessons get promoted into the agent that enforces them. See `docs/lessons.md`.
-- Release stays manual: `wporg-release` skill, explicit approval for merge to `trunk`, tag and deploy.
+- Release: `wporg-release` skill. Manual with explicit approval, or run by the scheduled release stage under the owner's standing approval in `agent-company/company/approvals/20261220-autonomous-merge-release.md` (once it says `decision: approved`).
 
 ## Public API used by the Pro add-on
 `docs/extending.md` lists the hooks and the function `ecehc_run_checks()` that the Pro plugin (private repo `codesir-co/outbox-health-pro`) relies on. They are covered by a stability promise: never rename, remove or change their arguments or array keys without a major version and a deprecation notice. A change to a check's result shape, the `ecehc_checks` filter or `CheckRunner::run_all()` must keep `ecehc_run_checks()` behaving as documented. No Pro code, trial limit or locked feature ever goes into this plugin (WordPress.org guideline); a missing extension point is added here as a generic documented hook first.

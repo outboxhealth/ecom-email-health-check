@@ -3,8 +3,8 @@ Contributors: engahmeds3ed
 Tags: woocommerce, email log, deliverability, dkim, dmarc
 Requires at least: 5.0
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 1.11.0
+Tested up to: 7.2
+Stable tag: 1.11.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Email Health Check looks at how your WordPress or WooCommerce site sends email a
 
 * It is **not an SMTP plugin** and does not send your email for you. It works next to whichever plugin or mail service you already use.
 * **No account, no upsell banners or nags, no tracking and no analytics.** It makes no HTTP requests of its own and sends nothing to the plugin's authors; the only outside lookups are the DNS queries described under External services. The only prompt it ever shows is one dismissible request for a review, on its own screens, to administrators only, and only after a test email went through or a report came back with at least one passing check and no failures or warnings, at least a day after install.
-* **Only plain text links, and only two kinds:** one small link, "Follow the Pro plan", to a waiting list page for a possible future Pro version (in the footer of its own screen and on its row in the Plugins list), and a plain text link to a guide on outboxhealth.com in the "How to fix this" panel of a failing SPF, DKIM or DMARC check. The plugin never requests anything for them and sends nothing; they can be hidden with the `ecehc_show_pro_link` and `ecehc_show_guide_links` filters. Nothing in this free plugin is removed or locked.
+* **Only plain text links, and only two kinds:** one small link, "Follow the Pro plan", to a waiting list page for a possible future Pro version (in the footer of its own screen and on its row in the Plugins list), and a plain text link to a guide on outboxhealth.com in the "How to fix this" panel of a failing or warning SPF, DKIM or DMARC check. The plugin never requests anything for them and sends nothing; they can be hidden with the `ecehc_show_pro_link` and `ecehc_show_guide_links` filters. Nothing in this free plugin is removed or locked.
 * **Nothing bundled:** no third-party libraries, fonts or scripts, only the plugin's own code.
 
 = What data it touches =
@@ -55,7 +55,7 @@ Email Health Check looks at how your WordPress or WooCommerce site sends email a
 
 = Fix =
 
-* **"How to fix this" panels:** failing SPF, DKIM and DMARC checks show a copy-paste DNS record where your provider documents one, and a link to the provider's official setup guide.
+* **"How to fix this" panels:** failing and warning SPF, DKIM, DMARC and Reverse DNS (PTR) checks show a "How to fix this" panel; for SPF and DMARC it includes a copy-paste DNS record where your provider documents one, for DKIM it says where to generate the record, and all three link to the provider's setup guide where there is one.
 * **Detected hosting:** the panel names your web host when it recognises it (WP Engine, Kinsta, Pantheon, Flywheel, GoDaddy and WordPress.com from the host's own settings; SiteGround and Cloudways when the server's reverse DNS names them) and adds a short note on sending mail and editing DNS there. The note can be hidden if it is not your host.
 * **DNS hosted at:** the panel names the DNS provider of your sending domain when its name servers are recognised (Cloudflare, GoDaddy, Namecheap, Squarespace, Amazon Route 53, Wix, WordPress.com, Hostinger, Bluehost, DigitalOcean), with a note on where records are edited and, for most, a link to the provider's own guide. When the DNS provider and your web host are the same company, one combined "Hosting and DNS" note is shown.
 
@@ -137,7 +137,7 @@ Logging only observes. The hooks it uses (the `wp_mail` filter, `pre_wp_mail`, a
 Deleting the plugin from the Plugins screen removes everything it stored: the email log table (`{prefix}ecehc_email_log`), its settings and schema version, the last test email result, the install date, the flag that a report once passed, the getting-started checklist flag, the cached lookups (SMTP detection, server IP blacklist, plugin names, log statistics, the detected host and the DNS provider), the daily log cleanup event, and the per-user records of the review request and the checklist. On a multisite network all of this is removed for every site (the per-user records are network-wide). The only other leftovers are the short-lived limits for test emails (a transient that expires on its own within 5 minutes). Deactivating the plugin does not remove anything.
 
 = Does the plugin show ads, upsells or notices? =
-No ads, no upsell banners and no tracking. There are exactly three things: one plain text link, "Follow the Pro plan", in the footer of the plugin's own screen and on its row in the Plugins list (hide it by returning false from the `ecehc_show_pro_link` filter), a plain text guide link in the "How to fix this" panel of a failing SPF, DKIM or DMARC check (hide it by returning false from the `ecehc_show_guide_links` filter), and one dismissible request for a review, shown only to administrators, only on the plugin's own screens, and only after a test email went through or a report came back with at least one passing check and no failures or warnings, at least a day after install. "Maybe later" hides it for 30 days and works at most twice; "Done" hides it for good.
+No ads, no upsell banners and no tracking. There are exactly three things: one plain text link, "Follow the Pro plan", in the footer of the plugin's own screen and on its row in the Plugins list (hide it by returning false from the `ecehc_show_pro_link` filter), a plain text guide link in the "How to fix this" panel of a failing or warning SPF, DKIM or DMARC check (hide it by returning false from the `ecehc_show_guide_links` filter), and one dismissible request for a review, shown only to administrators, only on the plugin's own screens, and only after a test email went through or a report came back with at least one passing check and no failures or warnings, at least a day after install. "Maybe later" hides it for 30 days and works at most twice; "Done" hides it for good.
 
 = Can I help translate the plugin? =
 Yes, and thank you. Translations are done by the community on translate.wordpress.org: https://translate.wordpress.org/projects/wp-plugins/ecom-email-health-check/ . The plugin's texts can be translated, except the plain-text support report and the WP-CLI output, which stay in English on purpose. A draft Arabic translation is kept in the plugin's GitHub repository; it still needs a native speaker to review it and a translation editor to import it.
@@ -156,7 +156,7 @@ Please use the plugin's support forum on WordPress.org: https://wordpress.org/su
 
 == External services ==
 
-The "Server IP Blacklists" check sends DNS queries to the public blacklists DroneBL and PSBL. This happens only when your site does not send email through an SMTP plugin or mail service, and only when you open the plugin's report or Tools > Site Health. The answer is saved for about 12 hours (about 1 hour after a failed lookup; the Re-check button and a changed IP address also trigger a new lookup). The queries go through your server's own DNS resolver.
+The "Server IP Blacklists" check sends DNS queries to the public blacklists DroneBL and PSBL. This happens only when your site does not send email through an SMTP plugin or mail service, and only when the checks run (when you open the plugin's report or Tools > Site Health, or from a developer's `wp ehc check` command or code calling `ecehc_run_checks()`; from the command line the blacklist and PTR checks are skipped unless the IP is set with the `ecehc_server_ip` filter). The answer is saved for about 12 hours (about 1 hour after a failed lookup; the Re-check button and a changed IP address also trigger a new lookup). The queries go through your server's own DNS resolver.
 
 * What is sent: a DNS query for your web server's public IPv4 address (written in reverse, for example `4.3.2.1.dnsbl.dronebl.org`). The lists' operators can see that address and the address of your DNS resolver. No other data is sent.
 * DroneBL: https://dronebl.org/ (terms: https://dronebl.org/docs/howtouse)
@@ -171,6 +171,9 @@ The "Reverse DNS (PTR)" check asks your server's own DNS resolver for the revers
 **Guide links (outboxhealth.com).** The "How to fix this" panel of a failing or warning SPF, DKIM or DMARC check shows a plain text link, "Plain-language guide (outboxhealth.com)", to a guide under https://outboxhealth.com/guides/. The plugin makes no request to that site and sends it no data. outboxhealth.com receives a visit only if you click the link, and is covered by its own privacy policy: https://outboxhealth.com/privacy/. To hide these links, return false from the `ecehc_show_guide_links` filter.
 
 == Upgrade Notice ==
+
+= 1.11.1 =
+Documentation and compatibility update, tested with WordPress 7.2. No code changes and no new requests; no data leaves your site.
 
 = 1.11.0 =
 The fix panel now names your web host and your DNS provider and says where to add records. It makes two more DNS lookups (your server's IP, your domain's name servers), only when a panel is shown, saved about 6 hours. Nothing is sent to us.
@@ -212,6 +215,12 @@ Adds DKIM and DMARC checks and smarter SPF validation. Removes links to a discon
 The health report no longer sends an email each time it loads. Send a test email to see the "Basic Email Functionality" result. Requires PHP 7.4+.
 
 == Changelog ==
+
+= 1.11.1 =
+
+* Docs: the readme now says that warnings, not only failures, and the Reverse DNS (PTR) check get a "How to fix this" panel, which parts of the panel include a copy-paste DNS record (SPF and DMARC) and that the DKIM panel says where to generate the record.
+* Docs: External services now says the blacklist and reverse DNS lookups run whenever the checks run (report, Site Health, `wp ehc check`, `ecehc_run_checks()`), and that they are skipped on the command line unless the IP is set with the `ecehc_server_ip` filter.
+* Compatibility: tested up to WordPress 7.2.
 
 = 1.11.0 =
 
