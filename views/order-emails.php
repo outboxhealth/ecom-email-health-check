@@ -2,7 +2,7 @@
 /**
  * "Emails for this order" panel.
  *
- * Expects: $rows, $retention_days, $log_url.
+ * Expects: $rows, $retention_days, $missing_since, $log_url.
  *
  * @package CodeSir\EmailHealthCheck
  */
@@ -13,6 +13,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
+<?php if ( '' !== $missing_since ) : ?>
+	<p>
+		<strong><span aria-hidden="true">&#9888;</span> <?php esc_html_e( 'Completed order email not in the log', 'ecom-email-health-check' ); ?></strong><br>
+		<?php
+		echo esc_html(
+			sprintf(
+				/* translators: %s: date and time the order was marked Completed */
+				__( 'This order was marked Completed on %s. The log has earlier Completed order emails, but none for this order, so it may not have been sent. It can also mean the log was off at the time, or the status was changed without sending emails.', 'ecom-email-health-check' ),
+				get_date_from_gmt( $missing_since, 'Y-m-d H:i:s' )
+			)
+		);
+		?>
+	</p>
+<?php endif; ?>
 <?php if ( ! $rows ) : ?>
 	<p>
 		<?php
