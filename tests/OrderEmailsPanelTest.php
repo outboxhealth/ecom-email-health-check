@@ -84,6 +84,8 @@ class Ecehc_Panel_Completed_Order {
 
 class Ecehc_Panel_Email {
 	public $id = 'customer_completed_order';
+	public $object;
+	public $recipient = '';
 	private $enabled;
 
 	public function __construct( $enabled ) {
@@ -91,7 +93,12 @@ class Ecehc_Panel_Email {
 	}
 
 	public function is_enabled() {
-		return $this->enabled;
+		// A closure stands for a per-order filter.
+		return $this->enabled instanceof Closure ? ( $this->enabled )( $this->object ) : $this->enabled;
+	}
+
+	public function get_recipient() {
+		return empty( $GLOBALS['ecehc_test_drop_recipient'] ) ? $this->recipient : '';
 	}
 }
 
@@ -218,5 +225,18 @@ ecehc_assert_same( gmdate( 'Y-m-d H:i:s', $GLOBALS['ecehc_test_wc_order']->compl
 $GLOBALS['ecehc_test_wc_emails'] = array( new Ecehc_Panel_Email( false ) );
 ecehc_assert_true( false === strpos( $render( new WC_Order( 44 ) ), 'not in the log' ), 'no hint when the email is turned off' );
 
-unset( $GLOBALS['ecehc_test_wc_order'], $GLOBALS['ecehc_test_wc_emails'] );
+$per_order                          = new Ecehc_Panel_Email(
+	static function ( $order ) {
+		return null === $order;
+	}
+);
+$GLOBALS['ecehc_test_wc_emails']    = array( $per_order );
+ecehc_assert_true( false === strpos( $render( new WC_Order( 44 ) ), 'not in the log' ), 'no hint when a filter turns the email off for this order' );
+ecehc_assert_same( null, $per_order->object, 'the shared email object is not changed' );
+
+$GLOBALS['ecehc_test_wc_emails']     = array( new Ecehc_Panel_Email( true ) );
+$GLOBALS['ecehc_test_drop_recipient'] = true;
+ecehc_assert_true( false === strpos( $render( new WC_Order( 44 ) ), 'not in the log' ), 'no hint when a filter drops the recipient for this order' );
+
+unset( $GLOBALS['ecehc_test_drop_recipient'], $GLOBALS['ecehc_test_wc_order'], $GLOBALS['ecehc_test_wc_emails'] );
 unset( $GLOBALS['wpdb'], $GLOBALS['ecehc_test_can'], $GLOBALS['ecehc_test_meta_boxes'] );

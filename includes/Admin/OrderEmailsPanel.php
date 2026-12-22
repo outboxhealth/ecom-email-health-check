@@ -102,9 +102,7 @@ class OrderEmailsPanel {
 			$facts = array(
 				'status'        => (string) $order->get_status(),
 				'completed_at'  => (int) $order->get_date_completed()->getTimestamp(),
-				'has_recipient' => '' !== (string) $order->get_billing_email(),
-				'email_enabled' => self::completed_email_enabled(),
-			);
+			) + self::completed_email_facts( $order );
 
 			if ( ! WooDiagnosis::completed_email_missing( $facts, $rows, $retention_days, time() ) ) {
 				return '';
@@ -119,17 +117,36 @@ class OrderEmailsPanel {
 		}
 	}
 
-	private static function completed_email_enabled(): bool {
+	/**
+	 * Whether WooCommerce would send the Completed order email for this order:
+	 * stores can turn it off, or drop the recipient, per order through filters.
+	 *
+	 * @param object $order WC_Order.
+	 * @return array{has_recipient: bool, email_enabled: bool}
+	 */
+	private static function completed_email_facts( $order ): array {
+		$facts = array(
+			'has_recipient' => false,
+			'email_enabled' => false,
+		);
+
 		if ( ! function_exists( 'WC' ) ) {
-			return false;
+			return $facts;
 		}
 
 		foreach ( WC()->mailer()->get_emails() as $email ) {
 			if ( isset( $email->id ) && WooDiagnosis::COMPLETED_EMAIL === $email->id ) {
-				return (bool) $email->is_enabled();
+				// A copy, so the mailer's shared object is left as it was.
+				$copy            = clone $email;
+				$copy->object    = $order;
+				$copy->recipient = (string) $order->get_billing_email();
+
+				$facts['email_enabled'] = (bool) $copy->is_enabled();
+				$facts['has_recipient'] = '' !== (string) $copy->get_recipient();
+				break;
 			}
 		}
 
-		return false;
+		return $facts;
 	}
 }
