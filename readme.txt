@@ -4,7 +4,7 @@ Tags: woocommerce, email log, deliverability, dkim, dmarc
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.11.2
+Stable tag: 1.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,7 @@ Email Health Check looks at how your WordPress or WooCommerce site sends email a
 
 * **The checks** read your site's own settings and look up the public DNS records of your sending domain through your server's own DNS resolver. The lookups that involve your server are the IP blacklist check and the reverse DNS (PTR) check of its IP address, which run only when your site sends mail directly from your server, and, whichever SMTP plugin you use, the host and DNS provider lookups that run only when a "How to fix this" panel is shown (see External services).
 * **The email log** keeps the time, source, status, WooCommerce email type, the order number for WooCommerce order emails, the recipient's domain, a partly hidden address such as j***@example.com and an error message with addresses hidden. Never the subject or the message. It is kept for 7 days by default (choose 1, 3 or 7), can be turned off or cleared, and is removed when you uninstall the plugin.
+* **The Emails for this order panel** reads the order's status, completion time, whether it has a billing email and whether the Completed order email is enabled for it, and looks once in the plugin's own email log, to say when a Completed order email is missing from the log. None of this is stored again or sent anywhere.
 * **A stored flag** records, as a timestamp in one option, that a report once came back with at least one passing check and no failures or warnings. It is used only to decide when to show the review request and is never sent anywhere.
 * **A test email** goes only to the address you type (or the site admin address if you leave it blank).
 * Nothing is sent to the plugin's authors.
@@ -49,8 +50,8 @@ Email Health Check looks at how your WordPress or WooCommerce site sends email a
 
 = Email log and failure alerts =
 
-* **Email Log and statistics:** emails your site sends through WordPress's `wp_mail()` function (WooCommerce, other plugins and WordPress itself) with its source, WooCommerce email type, status and error. Filter by source, status and WooCommerce email type, and see accepted and failed counts for the last 24 hours and 7 days. Only a partly hidden recipient address is stored, never the message. You can shorten the retention, turn logging off or clear the log.
-* **Emails for this order (WooCommerce):** a read-only panel on the order screen (classic and High-Performance Order Storage) that lists the emails logged for that order, newest first, with time, email type, partly hidden recipient, status and error. Shown only to administrators while the email log is on. Only emails sent after the panel was added are listed, and only for as long as the log keeps them. It makes no requests and stores only the order number in the existing log.
+* **Email Log and statistics:** emails your site sends through WordPress's `wp_mail()` function (WooCommerce, other plugins and WordPress itself) with its source, WooCommerce email type, status and error. Filter by source, status and WooCommerce email type, and see accepted and failed counts for the last 24 hours and 7 days. Only a partly hidden recipient address is stored, never the message. The recipient column comes from the To field only: Cc and Bcc are not recorded there, so the log cannot show whether a copy was included. You can shorten the retention, turn logging off or clear the log.
+* **Emails for this order (WooCommerce):** a read-only panel on the order screen (classic and High-Performance Order Storage) that lists the emails logged for that order, newest first, with time, email type, partly hidden recipient, status and error. Shown only to administrators while the email log is on. Only emails sent after the panel was added are listed, and only for as long as the log keeps them. For an order marked Completed, it also says when the Completed order email is missing from the log although earlier ones were logged. That is a pointer to check, not proof the email was not sent. It makes no requests and stores only the order number in the existing log.
 * **Failure alerts in wp-admin:** an "Email Health" dashboard widget and a Site Health test warn you when many emails fail, without needing email to work.
 * **Site Health integration:** the same checks appear under Tools > Site Health.
 
@@ -173,6 +174,9 @@ The "Reverse DNS (PTR)" check asks your server's own DNS resolver for the revers
 
 == Upgrade Notice ==
 
+= 1.12.0 =
+Adds a hint on the WooCommerce order screen when a Completed order email is missing from the log, and a note that Cc and Bcc are not recorded. No new requests, nothing new is stored, and no data leaves your site.
+
 = 1.11.2 =
 Clearer wording on what the Email Log can and cannot show. No code changes and no new requests; no data leaves your site.
 
@@ -219,6 +223,12 @@ Adds DKIM and DMARC checks and smarter SPF validation. Removes links to a discon
 The health report no longer sends an email each time it loads. Send a test email to see the "Basic Email Functionality" result. Requires PHP 7.4+.
 
 == Changelog ==
+
+= 1.12.0 =
+
+* New: on a WooCommerce order screen, the "Emails for this order" panel now says when an order was marked Completed and no Completed order email is in the log. It is a pointer to check, not proof that the email was not sent. It stays silent when the order was completed less than an hour ago, has no billing email, has the Completed order email turned off (including per order through WooCommerce filters), already has the email logged, or when the log has never held a Completed order email before that time (for example because it was off). It makes no requests and stores nothing new.
+* Docs: the Email Log screen and the readme now say that Cc and Bcc are not recorded: the recipient column comes from the To field only.
+* Docs: the readme's list of what the plugin touches now describes what the new order-screen hint reads.
 
 = 1.11.2 =
 

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Email Health Check & Log for WooCommerce – SPF, DKIM, DMARC & Alerts 1.11.2\n"
+"Project-Id-Version: Email Health Check & Log for WooCommerce – SPF, DKIM, DMARC & Alerts 1.12.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ecom-email-health-check\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T21:57:10+00:00\n"
+"POT-Creation-Date: 2026-12-22T13:08:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ecom-email-health-check\n"
@@ -94,7 +94,7 @@ msgid "unknown source"
 msgstr ""
 
 #: includes/Admin/DashboardWidget.php:65
-#: views/email-log.php:120
+#: views/email-log.php:122
 msgid "no error message"
 msgstr ""
 
@@ -115,7 +115,7 @@ msgstr ""
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/Admin/OrderEmailsPanel.php:49
+#: includes/Admin/OrderEmailsPanel.php:50
 msgid "Emails for this order"
 msgstr ""
 
@@ -153,8 +153,8 @@ msgstr ""
 
 #: includes/Admin/SiteHealth.php:75
 #: includes/Admin/SiteHealth.php:156
-#: views/email-log.php:94
-#: views/order-emails.php:39
+#: views/email-log.php:96
+#: views/order-emails.php:53
 msgid "Email"
 msgstr ""
 
@@ -770,107 +770,107 @@ msgstr ""
 msgid "Copy the DKIM records from your %s dashboard (its domain authentication or verification section), because the values are generated for your account."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:77
+#: includes/Support/WooDiagnosis.php:83
 msgid "None of the checks points to a clear cause."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:78
+#: includes/Support/WooDiagnosis.php:84
 msgid "Send a test email to an address you can read, and send a test copy of a WooCommerce email from WooCommerce > Settings > Emails. If neither arrives, ask your host or mail service. If they do arrive, a missing email may come from one order or one customer address."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:90
+#: includes/Support/WooDiagnosis.php:96
 msgid "Most likely, a WooCommerce email setting is wrong: an email that should go out has no valid recipient."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:91
+#: includes/Support/WooDiagnosis.php:97
 msgid "Open WooCommerce > Settings > Emails and fix the setting the check below describes."
 msgstr ""
 
 #. translators: %d: number of failed WooCommerce emails
-#: includes/Support/WooDiagnosis.php:100
+#: includes/Support/WooDiagnosis.php:106
 #, php-format
 msgid "Most likely, your mail system refused a WooCommerce email: %d failed in the last 7 days."
 msgid_plural "Most likely, your mail system refused some WooCommerce emails: %d failed in the last 7 days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Support/WooDiagnosis.php:108
+#: includes/Support/WooDiagnosis.php:114
 msgid "Open the Email Log, filtered to failed emails, and read the error. It usually says what to change (a wrong password, a blocked sender address and so on)."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:115
+#: includes/Support/WooDiagnosis.php:121
 msgid "Most likely, some WooCommerce emails are turned off, or a WooCommerce email setting needs attention."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:116
+#: includes/Support/WooDiagnosis.php:122
 msgid "Open WooCommerce > Settings > Emails and check the emails the check below lists. Turned-off emails are fine if you meant to turn them off."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:123
+#: includes/Support/WooDiagnosis.php:129
 msgid "Most likely, this is not an email problem: many orders are stuck as unpaid, and WooCommerce sends no order emails for unpaid orders."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:124
+#: includes/Support/WooDiagnosis.php:130
 msgid "Look at your payment gateway and its logs first."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:131
+#: includes/Support/WooDiagnosis.php:137
 msgid "Most likely, your site sends through your host's plain PHP mail, which is often filtered as spam or silently dropped."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:132
+#: includes/Support/WooDiagnosis.php:138
 msgid "Connect an SMTP plugin or a transactional email service, then send a test email."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:139
+#: includes/Support/WooDiagnosis.php:145
 msgid "Most likely, the From address is the problem: it is at a public mailbox domain such as Gmail, so receivers may reject or filter mail your site sends as that address."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:140
+#: includes/Support/WooDiagnosis.php:146
 msgid "Use a From address at your own domain (WooCommerce > Settings > Emails)."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:149
+#: includes/Support/WooDiagnosis.php:155
 msgid "Most likely, your emails are going to spam or being rejected because the sending domain is missing a DNS record that receivers look for."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:150
+#: includes/Support/WooDiagnosis.php:156
 msgid "Add the missing record described below in your DNS settings."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:162
+#: includes/Support/WooDiagnosis.php:168
 msgid "Most likely, your server's address is on an email blacklist, so receivers refuse its mail."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:163
+#: includes/Support/WooDiagnosis.php:169
 msgid "Ask your host for a clean sending address, or send through an SMTP service instead."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:172
+#: includes/Support/WooDiagnosis.php:178
 msgid "Possibly, the From address is at a different domain than your site. That is fine if you control that domain and your mail service is set up for it; if not, receivers may filter your mail."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:173
+#: includes/Support/WooDiagnosis.php:179
 msgid "Check that your mail service is set up for the domain of your From address, or use an address at your site's own domain."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:182
+#: includes/Support/WooDiagnosis.php:188
 msgid "No WooCommerce emails were logged in the last 7 days. If you expected some, WooCommerce may not be sending them, or the log was only turned on recently."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:183
+#: includes/Support/WooDiagnosis.php:189
 msgid "Send a test copy of a WooCommerce email from WooCommerce > Settings > Emails and see whether it shows up in the Email Log."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:198
+#: includes/Support/WooDiagnosis.php:240
 msgid "The email log is off, so recent failed emails could not be taken into account. Turn it on in the Email Log tab to include them."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:202
+#: includes/Support/WooDiagnosis.php:244
 msgid "The email log is not available on this site, so recent failed emails could not be taken into account."
 msgstr ""
 
-#: includes/Support/WooDiagnosis.php:205
+#: includes/Support/WooDiagnosis.php:247
 msgid "This is based on the checks below and the last 7 days of the Email Log. \"Accepted\" in the log means your mail system took the email, not that it reached the inbox."
 msgstr ""
 
@@ -980,162 +980,166 @@ msgstr ""
 msgid "Mail that skips WordPress's wp_mail() function, or that another plugin takes over before WordPress sends it, may not appear in this log."
 msgstr ""
 
-#: views/email-log.php:50
+#: views/email-log.php:46
+msgid "The recipient column comes from the To field only: Cc and Bcc are not recorded there, so the log cannot show whether a copy was included."
+msgstr ""
+
+#: views/email-log.php:52
 msgid "Last 24 hours"
 msgstr ""
 
-#: views/email-log.php:51
+#: views/email-log.php:53
 msgid "Last 7 days"
 msgstr ""
 
-#: views/email-log.php:59
+#: views/email-log.php:61
 msgid "accepted"
 msgstr ""
 
-#: views/email-log.php:61
+#: views/email-log.php:63
 msgid "failed"
 msgstr ""
 
 #. translators: %d: failure rate percentage
-#: views/email-log.php:65
+#: views/email-log.php:67
 #, php-format
 msgid "%d%% failure rate"
 msgstr ""
 
-#: views/email-log.php:75
+#: views/email-log.php:77
 msgid "By source (last 7 days)"
 msgstr ""
 
-#: views/email-log.php:77
-#: views/email-log.php:131
-#: views/email-log.php:167
+#: views/email-log.php:79
+#: views/email-log.php:133
+#: views/email-log.php:169
 msgid "Source"
 msgstr ""
 
-#: views/email-log.php:77
-#: views/email-log.php:94
-#: views/email-log.php:142
-#: views/email-log.php:198
-#: views/order-emails.php:57
+#: views/email-log.php:79
+#: views/email-log.php:96
+#: views/email-log.php:144
+#: views/email-log.php:200
+#: views/order-emails.php:71
 msgid "Accepted"
 msgstr ""
 
-#: views/email-log.php:77
-#: views/email-log.php:94
-#: views/email-log.php:143
-#: views/email-log.php:196
-#: views/order-emails.php:52
+#: views/email-log.php:79
+#: views/email-log.php:96
+#: views/email-log.php:145
+#: views/email-log.php:198
+#: views/order-emails.php:66
 msgid "Failed"
 msgstr ""
 
-#: views/email-log.php:92
+#: views/email-log.php:94
 msgid "WooCommerce emails (last 7 days)"
 msgstr ""
 
-#: views/email-log.php:112
+#: views/email-log.php:114
 msgid "Last failure:"
 msgstr ""
 
 #. translators: 1: date and time, 2: source name, 3: error message
-#: views/email-log.php:117
+#: views/email-log.php:119
 #, php-format
 msgid "%1$s, %2$s: %3$s"
 msgstr ""
 
-#: views/email-log.php:133
+#: views/email-log.php:135
 msgid "All sources"
 msgstr ""
 
-#: views/email-log.php:139
-#: views/email-log.php:170
-#: views/order-emails.php:41
+#: views/email-log.php:141
+#: views/email-log.php:172
+#: views/order-emails.php:55
 #: views/report-card.php:72
 msgid "Status"
 msgstr ""
 
-#: views/email-log.php:141
+#: views/email-log.php:143
 msgid "Any status"
 msgstr ""
 
-#: views/email-log.php:147
+#: views/email-log.php:149
 msgid "WooCommerce email type"
 msgstr ""
 
-#: views/email-log.php:149
+#: views/email-log.php:151
 msgid "Any WooCommerce email"
 msgstr ""
 
-#: views/email-log.php:156
+#: views/email-log.php:158
 msgid "Filter"
 msgstr ""
 
-#: views/email-log.php:158
+#: views/email-log.php:160
 msgid "Reset"
 msgstr ""
 
-#: views/email-log.php:163
+#: views/email-log.php:165
 msgid "Logged emails, newest first"
 msgstr ""
 
-#: views/email-log.php:166
-#: views/order-emails.php:38
+#: views/email-log.php:168
+#: views/order-emails.php:52
 msgid "Time"
 msgstr ""
 
-#: views/email-log.php:168
+#: views/email-log.php:170
 msgid "WooCommerce email"
 msgstr ""
 
-#: views/email-log.php:169
-#: views/order-emails.php:40
+#: views/email-log.php:171
+#: views/order-emails.php:54
 msgid "Recipient"
 msgstr ""
 
-#: views/email-log.php:171
+#: views/email-log.php:173
 msgid "Error"
 msgstr ""
 
-#: views/email-log.php:181
+#: views/email-log.php:183
 msgid "No emails match these filters."
 msgstr ""
 
-#: views/email-log.php:182
+#: views/email-log.php:184
 msgid "No emails have been logged yet. The log starts recording as soon as your site sends its next email."
 msgstr ""
 
-#: views/email-log.php:209
+#: views/email-log.php:211
 msgid "Email log pages"
 msgstr ""
 
-#: views/email-log.php:218
+#: views/email-log.php:220
 msgid "Previous page"
 msgstr ""
 
-#: views/email-log.php:219
+#: views/email-log.php:221
 msgid "Next page"
 msgstr ""
 
 #. translators: %d: number of emails shown at most
-#: views/email-log.php:233
-#: views/order-emails.php:70
+#: views/email-log.php:235
+#: views/order-emails.php:84
 #, php-format
 msgid "The newest %d emails are shown."
 msgstr ""
 
-#: views/email-log.php:241
+#: views/email-log.php:243
 msgid "Log settings"
 msgstr ""
 
-#: views/email-log.php:247
+#: views/email-log.php:249
 msgid "Record the emails this site sends"
 msgstr ""
 
-#: views/email-log.php:251
+#: views/email-log.php:253
 msgid "Keep entries for"
 msgstr ""
 
 #. translators: %d: number of days
-#: views/email-log.php:259
+#: views/email-log.php:261
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
@@ -1143,36 +1147,46 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: maximum number of log entries, formatted for the locale
-#: views/email-log.php:273
+#: views/email-log.php:275
 #, php-format
 msgid "Entries older than this are deleted by a daily cleanup, and when you save these settings. The log is also trimmed to the newest %s entries, so a very busy store does not build up a large table. The trim runs with the same cleanup, so the log can briefly hold more than that."
 msgstr ""
 
-#: views/email-log.php:279
+#: views/email-log.php:281
 msgid "Save settings"
 msgstr ""
 
-#: views/email-log.php:285
+#: views/email-log.php:287
 msgid "Clear log now"
 msgstr ""
 
-#: views/email-log.php:285
+#: views/email-log.php:287
 msgid "Delete all logged emails? This cannot be undone."
 msgstr ""
 
+#: views/order-emails.php:18
+msgid "Completed order email not in the log"
+msgstr ""
+
+#. translators: %s: date and time the order was marked Completed
+#: views/order-emails.php:23
+#, php-format
+msgid "This order was marked Completed on %s. The log has earlier Completed order emails, but none for this order, so it may not have been sent. It can also mean the log was off at the time, or the status was changed without sending emails."
+msgstr ""
+
 #. translators: %d: number of days log entries are kept
-#: views/order-emails.php:22
+#: views/order-emails.php:36
 #, php-format
 msgid "No emails are logged for this order. Only emails sent after this feature was added are recorded, and entries are kept for %d day."
 msgid_plural "No emails are logged for this order. Only emails sent after this feature was added are recorded, and entries are kept for %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: views/order-emails.php:35
+#: views/order-emails.php:49
 msgid "Emails logged for this order, newest first"
 msgstr ""
 
-#: views/order-emails.php:78
+#: views/order-emails.php:92
 msgid "View in Email Log"
 msgstr ""
 

@@ -105,6 +105,20 @@ class EmailLog {
 	}
 
 	/**
+	 * Whether an email of this WooCommerce type, about an order, was logged before a time.
+	 *
+	 * @param string $email_type WooCommerce email id.
+	 * @param string $before     UTC time, Y-m-d H:i:s.
+	 */
+	public static function has_order_email_before( string $email_type, string $before ): bool {
+		global $wpdb;
+
+		$table = esc_sql( Schema::table() );
+
+		return null !== $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE email_type = %s AND order_id > 0 AND created_at < %s LIMIT 1", $email_type, $before ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter
+	}
+
+	/**
 	 * Newest rows first.
 	 *
 	 * @return array<int, array<string, string>>
