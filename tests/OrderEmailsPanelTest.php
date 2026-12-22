@@ -62,6 +62,53 @@ if ( ! function_exists( 'get_date_from_gmt' ) ) {
 	}
 }
 
+class Ecehc_Panel_Completed_Order {
+	public $completed;
+
+	public function __construct( $completed ) {
+		$this->completed = $completed;
+	}
+
+	public function get_status() {
+		return 'completed';
+	}
+
+	public function get_billing_email() {
+		return 'buyer@example.test';
+	}
+
+	public function get_date_completed() {
+		return ( new DateTime() )->setTimestamp( $this->completed );
+	}
+}
+
+class Ecehc_Panel_Email {
+	public $id = 'customer_completed_order';
+	private $enabled;
+
+	public function __construct( $enabled ) {
+		$this->enabled = $enabled;
+	}
+
+	public function is_enabled() {
+		return $this->enabled;
+	}
+}
+
+if ( ! function_exists( 'WC' ) ) {
+	function WC() {
+		return new class() {
+			public function mailer() {
+				return $this;
+			}
+
+			public function get_emails() {
+				return $GLOBALS['ecehc_test_wc_emails'] ?? array();
+			}
+		};
+	}
+}
+
 class Ecehc_Panel_Wpdb {
 	public $prefix = 'wp_';
 	public $args;
@@ -73,6 +120,12 @@ class Ecehc_Panel_Wpdb {
 	public function prepare( $sql, ...$args ) {
 		$this->args = $args;
 		return 'PREPARED';
+	}
+
+	public $earlier;
+
+	public function get_var( $sql ) {
+		return $this->earlier;
 	}
 
 	public function get_results( $sql, $output = null ) {
@@ -107,7 +160,7 @@ if ( ! function_exists( 'wc_get_page_screen_id' ) ) {
 }
 if ( ! function_exists( 'wc_get_order' ) ) {
 	function wc_get_order( $id ) {
-		return false;
+		return $GLOBALS['ecehc_test_wc_order'] ?? false;
 	}
 }
 
@@ -146,4 +199,24 @@ $wpdb->args                = null;
 ecehc_assert_same( '', $render( new WC_Order( 43 ) ), 'render outputs nothing without manage_options' );
 ecehc_assert_same( null, $wpdb->args, 'render runs no query without manage_options' );
 
+// The "Completed order email not in the log" line.
+ecehc_assert_true( false === strpos( $html, 'not in the log' ), 'no hint for an order without a completion time' );
+
+$GLOBALS['ecehc_test_can'] = true;
+$GLOBALS['ecehc_test_wc_order'] = new Ecehc_Panel_Completed_Order( time() - 2 * HOUR_IN_SECONDS );
+$GLOBALS['ecehc_test_wc_emails'] = array( (object) array() );
+$wpdb->earlier = null;
+ecehc_assert_true( false === strpos( $render( new WC_Order( 44 ) ), 'not in the log' ), 'no hint without a known, enabled Completed email' );
+
+$GLOBALS['ecehc_test_wc_emails'] = array( new Ecehc_Panel_Email( true ) );
+ecehc_assert_true( false === strpos( $render( new WC_Order( 44 ) ), 'not in the log' ), 'no hint when the log never held this email before' );
+$wpdb->earlier = '7';
+ecehc_assert_true( false !== strpos( $render( new WC_Order( 44 ) ), 'Completed order email not in the log' ), 'hint when earlier ones were logged and this one was not' );
+ecehc_assert_same( 'customer_completed_order', $wpdb->args[0], 'the earlier-email lookup asks for the Completed order email' );
+ecehc_assert_same( gmdate( 'Y-m-d H:i:s', $GLOBALS['ecehc_test_wc_order']->completed ), $wpdb->args[1], 'and only before the completion' );
+
+$GLOBALS['ecehc_test_wc_emails'] = array( new Ecehc_Panel_Email( false ) );
+ecehc_assert_true( false === strpos( $render( new WC_Order( 44 ) ), 'not in the log' ), 'no hint when the email is turned off' );
+
+unset( $GLOBALS['ecehc_test_wc_order'], $GLOBALS['ecehc_test_wc_emails'] );
 unset( $GLOBALS['wpdb'], $GLOBALS['ecehc_test_can'], $GLOBALS['ecehc_test_meta_boxes'] );
