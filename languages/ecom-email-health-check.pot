@@ -981,7 +981,7 @@ msgid "Mail that skips WordPress's wp_mail() function, or that another plugin ta
 msgstr ""
 
 #: views/email-log.php:46
-msgid "Only recipients in the To field are recorded, not Cc or Bcc, so the log cannot show whether a copy was included."
+msgid "The recipient column comes from the To field only: Cc and Bcc are not recorded there, so the log cannot show whether a copy was included."
 msgstr ""
 
 #: views/email-log.php:52
