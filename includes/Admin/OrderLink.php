@@ -30,8 +30,9 @@ class OrderLink {
 				return null;
 			}
 
-			// The same rule WooCommerce applies to its order edit screen with HPOS.
-			$can_open = current_user_can( 'edit_shop_order', $order_id ) || current_user_can( 'manage_woocommerce' );
+			// The same rule WooCommerce applies to its order edit screen with HPOS, which also refuses trashed orders.
+			$can_open = 'trash' !== $order->get_status()
+				&& ( current_user_can( 'edit_shop_order', $order_id ) || current_user_can( 'manage_woocommerce' ) );
 
 			return array(
 				'number' => (string) $order->get_order_number(),
