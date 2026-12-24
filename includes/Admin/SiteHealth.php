@@ -12,6 +12,8 @@ namespace CodeSir\EmailHealthCheck\Admin;
 use CodeSir\EmailHealthCheck\Checks\CheckRunner;
 use CodeSir\EmailHealthCheck\Log\EmailLogger;
 use CodeSir\EmailHealthCheck\Log\FailureAlert;
+use CodeSir\EmailHealthCheck\Support\PluginLocator;
+use CodeSir\EmailHealthCheck\Support\SmtpDetector;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,6 +23,8 @@ class SiteHealth {
 	const TEST = 'ecehc-email';
 
 	const FAILURES_TEST = 'ecehc_email_failures';
+
+	const MAIL_FUNCTION_TEST = 'ecehc_mail_function';
 
 	public function register(): void {
 		add_filter( 'site_status_tests', array( $this, 'add_test' ) );
@@ -45,6 +49,14 @@ class SiteHealth {
 				'label' => __( 'Recent email failures', 'ecom-email-health-check' ),
 				'test'  => array( $this, 'test_failures' ),
 			);
+
+			// Only added when wp_mail() is not the one from WordPress.
+			if ( null !== SmtpDetector::wp_mail_file() ) {
+				$tests['direct'][ self::MAIL_FUNCTION_TEST ] = array(
+					'label' => __( 'WordPress mail function', 'ecom-email-health-check' ),
+					'test'  => array( $this, 'test_mail_function' ),
+				);
+			}
 		}
 
 		return $tests;
@@ -90,6 +102,42 @@ class SiteHealth {
 				esc_html__( 'Open the email log', 'ecom-email-health-check' )
 			),
 			'test'        => self::FAILURES_TEST,
+		);
+	}
+
+	/**
+	 * Site Health test: wp_mail() is defined outside WordPress, so the log may miss mail.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function test_mail_function(): array {
+		return $this->mail_function_result( (string) SmtpDetector::wp_mail_file() );
+	}
+
+	/**
+	 * Information rather than a problem: mail plugins may replace wp_mail() on purpose.
+	 *
+	 * @param string $file File that defines wp_mail().
+	 * @return array<string, mixed>
+	 */
+	public function mail_function_result( string $file ): array {
+		$plugin = PluginLocator::locate( $file );
+
+		$source = $plugin
+			/* translators: %s: plugin name. */
+			? sprintf( __( '%s defines its own wp_mail() function, which is used instead of the one in WordPress.', 'ecom-email-health-check' ), $plugin['name'] )
+			: __( 'A file outside the plugins folders defines its own wp_mail() function, which is used instead of the one in WordPress.', 'ecom-email-health-check' );
+
+		return array(
+			'label'       => __( 'The WordPress mail function has been replaced', 'ecom-email-health-check' ),
+			'status'      => 'good',
+			'badge'       => array(
+				'label' => __( 'Email', 'ecom-email-health-check' ),
+				'color' => 'blue',
+			),
+			'description' => '<p>' . esc_html( $source ) . '</p><p>' . esc_html__( 'Emails sent this way may not appear in the email log. This can be intentional, for example for a mail service, and does not by itself mean that emails are failing. A replaced function is only one reason an email can be missing from the log.', 'ecom-email-health-check' ) . '</p>',
+			'actions'     => '',
+			'test'        => self::MAIL_FUNCTION_TEST,
 		);
 	}
 
