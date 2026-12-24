@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T13:15:06+00:00\n"
+"POT-Creation-Date: 2026-12-24T14:42:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ecom-email-health-check\n"
@@ -37,7 +37,7 @@ msgstr ""
 #: includes/Admin/AdminPage.php:28
 #: includes/Admin/AdminPage.php:29
 #: views/admin-page.php:5
-#: views/email-log.php:25
+#: views/email-log.php:26
 msgid "Email Health Check"
 msgstr ""
 
@@ -94,7 +94,7 @@ msgid "unknown source"
 msgstr ""
 
 #: includes/Admin/DashboardWidget.php:65
-#: views/email-log.php:122
+#: views/email-log.php:123
 msgid "no error message"
 msgstr ""
 
@@ -158,7 +158,7 @@ msgstr ""
 #: includes/Admin/SiteHealth.php:87
 #: includes/Admin/SiteHealth.php:135
 #: includes/Admin/SiteHealth.php:204
-#: views/email-log.php:96
+#: views/email-log.php:97
 #: views/order-emails.php:53
 msgid "Email"
 msgstr ""
@@ -979,190 +979,201 @@ msgstr ""
 msgid "Hide this checklist"
 msgstr ""
 
-#: views/email-log.php:30
+#: views/email-log.php:31
 msgid "Settings saved."
 msgstr ""
 
-#: views/email-log.php:32
+#: views/email-log.php:33
 msgid "The email log was cleared."
 msgstr ""
 
-#: views/email-log.php:36
+#: views/email-log.php:37
 msgid "Email logging is turned off, so new emails are not recorded. Existing entries stay until they expire or you clear the log."
 msgstr ""
 
-#: views/email-log.php:40
+#: views/email-log.php:41
 msgid "The email log needs WordPress 5.9 or newer, or has been turned off by a filter, so nothing is recorded."
 msgstr ""
 
-#: views/email-log.php:44
+#: views/email-log.php:45
 msgid "\"Accepted\" means WordPress handed the email to your mail system without an error. It does not prove the email was delivered. Entries are kept for a short time (7 days by default), and only a partly hidden recipient address is stored, never the message."
 msgstr ""
 
-#: views/email-log.php:45
+#: views/email-log.php:46
 msgid "Mail that skips WordPress's wp_mail() function, or that another plugin takes over before WordPress sends it, may not appear in this log."
 msgstr ""
 
-#: views/email-log.php:46
+#: views/email-log.php:47
 msgid "The recipient column comes from the To field only: Cc and Bcc are not recorded there, so the log cannot show whether a copy was included."
 msgstr ""
 
-#: views/email-log.php:52
+#: views/email-log.php:53
 msgid "Last 24 hours"
 msgstr ""
 
-#: views/email-log.php:53
+#: views/email-log.php:54
 msgid "Last 7 days"
 msgstr ""
 
-#: views/email-log.php:61
+#: views/email-log.php:62
 msgid "accepted"
 msgstr ""
 
-#: views/email-log.php:63
+#: views/email-log.php:64
 msgid "failed"
 msgstr ""
 
 #. translators: %d: failure rate percentage
-#: views/email-log.php:67
+#: views/email-log.php:68
 #, php-format
 msgid "%d%% failure rate"
 msgstr ""
 
-#: views/email-log.php:77
+#: views/email-log.php:78
 msgid "By source (last 7 days)"
 msgstr ""
 
-#: views/email-log.php:79
-#: views/email-log.php:133
-#: views/email-log.php:169
+#: views/email-log.php:80
+#: views/email-log.php:134
+#: views/email-log.php:170
 msgid "Source"
 msgstr ""
 
-#: views/email-log.php:79
-#: views/email-log.php:96
-#: views/email-log.php:144
-#: views/email-log.php:200
+#: views/email-log.php:80
+#: views/email-log.php:97
+#: views/email-log.php:145
+#: views/email-log.php:220
 #: views/order-emails.php:71
 msgid "Accepted"
 msgstr ""
 
-#: views/email-log.php:79
-#: views/email-log.php:96
-#: views/email-log.php:145
-#: views/email-log.php:198
+#: views/email-log.php:80
+#: views/email-log.php:97
+#: views/email-log.php:146
+#: views/email-log.php:218
 #: views/order-emails.php:66
 msgid "Failed"
 msgstr ""
 
-#: views/email-log.php:94
+#: views/email-log.php:95
 msgid "WooCommerce emails (last 7 days)"
 msgstr ""
 
-#: views/email-log.php:114
+#: views/email-log.php:115
 msgid "Last failure:"
 msgstr ""
 
 #. translators: 1: date and time, 2: source name, 3: error message
-#: views/email-log.php:119
+#: views/email-log.php:120
 #, php-format
 msgid "%1$s, %2$s: %3$s"
 msgstr ""
 
-#: views/email-log.php:135
+#: views/email-log.php:136
 msgid "All sources"
 msgstr ""
 
-#: views/email-log.php:141
-#: views/email-log.php:172
+#: views/email-log.php:142
+#: views/email-log.php:174
 #: views/order-emails.php:55
 #: views/report-card.php:72
 msgid "Status"
 msgstr ""
 
-#: views/email-log.php:143
+#: views/email-log.php:144
 msgid "Any status"
 msgstr ""
 
-#: views/email-log.php:149
+#: views/email-log.php:150
 msgid "WooCommerce email type"
 msgstr ""
 
-#: views/email-log.php:151
+#: views/email-log.php:152
 msgid "Any WooCommerce email"
 msgstr ""
 
-#: views/email-log.php:158
+#: views/email-log.php:159
 msgid "Filter"
 msgstr ""
 
-#: views/email-log.php:160
+#: views/email-log.php:161
 msgid "Reset"
 msgstr ""
 
-#: views/email-log.php:165
+#: views/email-log.php:166
 msgid "Logged emails, newest first"
 msgstr ""
 
-#: views/email-log.php:168
+#: views/email-log.php:169
 #: views/order-emails.php:52
 msgid "Time"
 msgstr ""
 
-#: views/email-log.php:170
+#: views/email-log.php:171
 msgid "WooCommerce email"
 msgstr ""
 
-#: views/email-log.php:171
+#: views/email-log.php:172
+msgid "Order"
+msgstr ""
+
+#: views/email-log.php:173
 #: views/order-emails.php:54
 msgid "Recipient"
 msgstr ""
 
-#: views/email-log.php:173
+#: views/email-log.php:175
 msgid "Error"
 msgstr ""
 
-#: views/email-log.php:183
+#: views/email-log.php:185
 msgid "No emails match these filters."
 msgstr ""
 
-#: views/email-log.php:184
+#: views/email-log.php:186
 msgid "No emails have been logged yet. The log starts recording as soon as your site sends its next email."
 msgstr ""
 
+#. translators: %s: order number
+#: views/email-log.php:205
 #: views/email-log.php:211
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#: views/email-log.php:231
 msgid "Email log pages"
 msgstr ""
 
-#: views/email-log.php:220
+#: views/email-log.php:240
 msgid "Previous page"
 msgstr ""
 
-#: views/email-log.php:221
+#: views/email-log.php:241
 msgid "Next page"
 msgstr ""
 
 #. translators: %d: number of emails shown at most
-#: views/email-log.php:235
+#: views/email-log.php:255
 #: views/order-emails.php:84
 #, php-format
 msgid "The newest %d emails are shown."
 msgstr ""
 
-#: views/email-log.php:243
+#: views/email-log.php:263
 msgid "Log settings"
 msgstr ""
 
-#: views/email-log.php:249
+#: views/email-log.php:269
 msgid "Record the emails this site sends"
 msgstr ""
 
-#: views/email-log.php:253
+#: views/email-log.php:273
 msgid "Keep entries for"
 msgstr ""
 
 #. translators: %d: number of days
-#: views/email-log.php:261
+#: views/email-log.php:281
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
@@ -1170,20 +1181,20 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: maximum number of log entries, formatted for the locale
-#: views/email-log.php:275
+#: views/email-log.php:295
 #, php-format
 msgid "Entries older than this are deleted by a daily cleanup, and when you save these settings. The log is also trimmed to the newest %s entries, so a very busy store does not build up a large table. The trim runs with the same cleanup, so the log can briefly hold more than that."
 msgstr ""
 
-#: views/email-log.php:281
+#: views/email-log.php:301
 msgid "Save settings"
 msgstr ""
 
-#: views/email-log.php:287
+#: views/email-log.php:307
 msgid "Clear log now"
 msgstr ""
 
-#: views/email-log.php:287
+#: views/email-log.php:307
 msgid "Delete all logged emails? This cannot be undone."
 msgstr ""
 
