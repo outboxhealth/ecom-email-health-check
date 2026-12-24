@@ -4,7 +4,7 @@ Tags: woocommerce, email log, deliverability, dkim, dmarc
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.12.0
+Stable tag: 1.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,9 +51,9 @@ Email Health Check looks at how your WordPress or WooCommerce site sends email a
 = Email log and failure alerts =
 
 * **Email Log and statistics:** emails your site sends through WordPress's `wp_mail()` function (WooCommerce, other plugins and WordPress itself) with its source, WooCommerce email type, status and error. Filter by source, status and WooCommerce email type, and see accepted and failed counts for the last 24 hours and 7 days. Only a partly hidden recipient address is stored, never the message. The recipient column comes from the To field only: Cc and Bcc are not recorded there, so the log cannot show whether a copy was included. You can shorten the retention, turn logging off or clear the log.
-* **Emails for this order (WooCommerce):** a read-only panel on the order screen (classic and High-Performance Order Storage) that lists the emails logged for that order, newest first, with time, email type, partly hidden recipient, status and error. Shown only to administrators while the email log is on. Only emails sent after the panel was added are listed, and only for as long as the log keeps them. For an order marked Completed, it also says when the Completed order email is missing from the log although earlier ones were logged. That is a pointer to check, not proof the email was not sent. It makes no requests and stores only the order number in the existing log.
+* **Emails for this order (WooCommerce):** a read-only panel on the order screen (classic and High-Performance Order Storage) that lists the emails logged for that order, newest first, with time, email type, partly hidden recipient, status and error. Shown only to administrators (users with the `manage_options` capability, which WooCommerce's Shop manager role does not have by default) while the email log is on. It lists up to the newest 20 emails for the order. Only emails sent after the panel was added are listed, and only for as long as the log keeps them. For an order marked Completed, it also says when the Completed order email is missing from the log although earlier ones were logged. That is a pointer to check, not proof the email was not sent. It makes no requests and stores only the order number in the existing log.
 * **Failure alerts in wp-admin:** an "Email Health" dashboard widget and a Site Health test warn you when many emails fail, without needing email to work.
-* **Site Health integration:** the same checks appear under Tools > Site Health.
+* **Site Health integration:** the same checks appear under Tools > Site Health. If the Email Log is on and another plugin or file has replaced WordPress's `wp_mail()` function, Site Health also says so, among the passed tests, because that mail may be missing from the log. It does not detect other ways mail can bypass the log.
 
 = Fix =
 
@@ -117,6 +117,15 @@ The plugin could not reach a conclusion, so it does not call it a failure. The m
 = Why does the log say "Accepted" and not "Delivered"? =
 WordPress can only tell that your mail system took the email without an error. Whether it reached the inbox depends on the receiving server, which this plugin cannot see.
 
+= Which WordPress version does the Email Log need, and how much does it show? =
+The plugin runs on WordPress 5.0 or newer, but the Email Log needs WordPress 5.9 or newer. On older versions nothing is logged, so there are no failure alerts and no "Emails for this order" panel. The Email Log tab lists up to the newest 100 emails that match your filters, 20 per page, and the order panel up to the newest 20 for that order, so an older entry can still be in the log without being listed.
+
+= Can I get an alert by email or Slack when emails fail? =
+No. Failure alerts appear only inside wp-admin: the "Email Health" dashboard widget for administrators and the "Recent email failures" test in Tools > Site Health. The plugin sends no alert email or message. Both need the Email Log to be on, and both flag a problem when, in the last 24 hours, at least 3 emails failed and failures are at least 10% of the logged emails. Developers can change these numbers with the `ecehc_alert_min_failures` and `ecehc_alert_min_rate` filters.
+
+= Does the plugin's own test email appear in the log? =
+Yes, while the Email Log is on. A test sent from the Health Report is logged like other emails, normally with this plugin's name as its source, and it counts in the accepted and failed numbers. As with any email, it may not appear if another plugin takes it over before WordPress sends it.
+
 = Does it work without WooCommerce? =
 Yes. The report, the email log and the alerts work on any WordPress site. The WooCommerce-specific parts (email types and the unpaid orders check) appear only when WooCommerce is active.
 
@@ -136,7 +145,7 @@ Each email causes one small database insert. Entries older than the retention pe
 Logging only observes. The hooks it uses (the `wp_mail` filter, `pre_wp_mail`, and WooCommerce's mail callback filter) hand back exactly what they receive, so this plugin does not change the subject, recipients, headers or attachments. Each email causes one small database insert, with no extra web request. If writing the log entry fails, the error is swallowed and the email is sent anyway. These points are covered by automated tests in the plugin's GitHub repository. Mail that skips WordPress's `wp_mail()` function, or that another plugin takes over before WordPress sends it, may not appear in the email log.
 
 = What is removed when I uninstall the plugin? =
-Deleting the plugin from the Plugins screen removes everything it stored: the email log table (`{prefix}ecehc_email_log`), its settings and schema version, the last test email result, the install date, the flag that a report once passed, the getting-started checklist flag, the cached lookups (SMTP detection, server IP blacklist, plugin names, log statistics, the detected host and the DNS provider), the daily log cleanup event, and the per-user records of the review request and the checklist. On a multisite network all of this is removed for every site (the per-user records are network-wide). The only other leftovers are the short-lived limits for test emails (a transient that expires on its own within 5 minutes). Deactivating the plugin does not remove anything.
+Deleting the plugin from the Plugins screen removes everything it stored: the email log table (`{prefix}ecehc_email_log`), its settings and schema version, the last test email result, the install date, the flag that a report once passed, the getting-started checklist flag, the cached lookups (SMTP detection, server IP blacklist, plugin names, log statistics, the detected host and the DNS provider), the daily log cleanup event, and the per-user records of the review request and the checklist. On a multisite network all of this is removed for every site (the per-user records are network-wide). The short-lived limits for test emails (transients) are removed too. If your site uses a persistent object cache, uninstall does not remove those limits; they expire on their own within 5 minutes. Deactivating the plugin does not remove anything.
 
 = Does the plugin show ads, upsells or notices? =
 No ads, no upsell banners and no tracking. There are exactly three things: one plain text link, "Follow the Pro plan", in the footer of the plugin's own screen and on its row in the Plugins list (hide it by returning false from the `ecehc_show_pro_link` filter), a plain text guide link in the "How to fix this" panel of a failing or warning SPF, DKIM or DMARC check (hide it by returning false from the `ecehc_show_guide_links` filter), and one dismissible request for a review, shown only to administrators, only on the plugin's own screens, and only after a test email went through or a report came back with at least one passing check and no failures or warnings, at least a day after install. "Maybe later" hides it for 30 days and works at most twice; "Done" hides it for good.
@@ -173,6 +182,9 @@ The "Reverse DNS (PTR)" check asks your server's own DNS resolver for the revers
 **Guide links (outboxhealth.com).** The "How to fix this" panel of a failing or warning SPF, DKIM or DMARC check shows a plain text link, "Plain-language guide (outboxhealth.com)", to a guide under https://outboxhealth.com/guides/. The plugin makes no request to that site and sends it no data. outboxhealth.com receives a visit only if you click the link, and is covered by its own privacy policy: https://outboxhealth.com/privacy/. To hide these links, return false from the `ecehc_show_guide_links` filter.
 
 == Upgrade Notice ==
+
+= 1.13.0 =
+Site Health now says when another plugin or file has replaced WordPress's wp_mail() function, so the Email Log may miss mail. Also fixes the uninstall cleanup and clarifies the readme. No new requests, nothing new is stored, and no data leaves your site.
 
 = 1.12.0 =
 Adds a hint on the WooCommerce order screen when a Completed order email is missing from the log, and a note that Cc and Bcc are not recorded. No new requests, nothing new is stored, and no data leaves your site.
@@ -223,6 +235,12 @@ Adds DKIM and DMARC checks and smarter SPF validation. Removes links to a discon
 The health report no longer sends an email each time it loads. Send a test email to see the "Basic Email Functionality" result. Requires PHP 7.4+.
 
 == Changelog ==
+
+= 1.13.0 =
+
+* New: Site Health shows an informational line when `wp_mail()` is not WordPress's own function, naming the plugin that replaces it where it can be found, and says the Email Log may miss mail it handles. It only reads which file defines `wp_mail()`; no path is printed, nothing is stored and no request is made.
+* Fix: uninstalling now also removes the test email rate limit transients on every site of a network.
+* Docs: the readme now states the log requirements (WordPress 5.9), who sees the order panel, the list limits, the failure alert rules and that the test email is logged.
 
 = 1.12.0 =
 

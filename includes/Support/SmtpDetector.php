@@ -229,7 +229,7 @@ class SmtpDetector {
 	 * File defining wp_mail() when a plugin replaces the pluggable function
 	 * (SES, Mailgun API, etc.), or null when core's own version is in use.
 	 */
-	private static function wp_mail_file(): ?string {
+	public static function wp_mail_file(): ?string {
 		if ( ! function_exists( 'wp_mail' ) ) {
 			return null;
 		}

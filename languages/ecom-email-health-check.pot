@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Email Health Check & Log for WooCommerce – SPF, DKIM, DMARC & Alerts 1.12.0\n"
+"Project-Id-Version: Email Health Check & Log for WooCommerce – SPF, DKIM, DMARC & Alerts 1.13.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ecom-email-health-check\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T13:08:34+00:00\n"
+"POT-Creation-Date: 2026-12-24T13:15:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ecom-email-health-check\n"
@@ -131,71 +131,94 @@ msgstr ""
 msgid "Checks refreshed."
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:38
+#: includes/Admin/SiteHealth.php:42
 msgid "Email deliverability"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:45
+#: includes/Admin/SiteHealth.php:49
 msgid "Recent email failures"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:64
+#: includes/Admin/SiteHealth.php:56
+msgid "WordPress mail function"
+msgstr ""
+
+#: includes/Admin/SiteHealth.php:76
 msgid "Many of your recent emails are failing"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:66
+#: includes/Admin/SiteHealth.php:78
 msgid "No emails were logged in the last 24 hours"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:68
+#: includes/Admin/SiteHealth.php:80
 msgid "Your recent emails are going out without errors"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:75
-#: includes/Admin/SiteHealth.php:156
+#: includes/Admin/SiteHealth.php:87
+#: includes/Admin/SiteHealth.php:135
+#: includes/Admin/SiteHealth.php:204
 #: views/email-log.php:96
 #: views/order-emails.php:53
 msgid "Email"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:90
+#: includes/Admin/SiteHealth.php:102
 msgid "Open the email log"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:141
+#. translators: %s: plugin name.
+#: includes/Admin/SiteHealth.php:128
+#, php-format
+msgid "%s defines its own wp_mail() function, which is used instead of the one in WordPress."
+msgstr ""
+
+#: includes/Admin/SiteHealth.php:129
+msgid "A file outside the plugins folders defines its own wp_mail() function, which is used instead of the one in WordPress."
+msgstr ""
+
+#: includes/Admin/SiteHealth.php:132
+msgid "The WordPress mail function has been replaced"
+msgstr ""
+
+#: includes/Admin/SiteHealth.php:138
+msgid "Emails sent this way may not appear in the email log. This can be intentional, for example for a mail service, and does not by itself mean that emails are failing. A replaced function is only one reason an email can be missing from the log."
+msgstr ""
+
+#: includes/Admin/SiteHealth.php:189
 msgid "Open the Email Health Check report"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:145
+#: includes/Admin/SiteHealth.php:193
 msgid "Your store's email deliverability could be improved"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:147
+#: includes/Admin/SiteHealth.php:195
 msgid "Some email checks could not be completed"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:149
+#: includes/Admin/SiteHealth.php:197
 msgid "Your email deliverability checks look healthy"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:168
+#: includes/Admin/SiteHealth.php:216
 #: views/report-card.php:91
 msgid "Pass"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:170
+#: includes/Admin/SiteHealth.php:218
 #: views/report-card.php:26
 #: views/report-card.php:93
 msgid "Warning"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:172
+#: includes/Admin/SiteHealth.php:220
 #: views/report-card.php:28
 #: views/report-card.php:97
 msgid "Fail"
 msgstr ""
 
-#: includes/Admin/SiteHealth.php:174
+#: includes/Admin/SiteHealth.php:222
 #: views/report-card.php:95
 msgid "Not checked"
 msgstr ""
