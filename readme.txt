@@ -4,7 +4,7 @@ Tags: woocommerce, email log, deliverability, dkim, dmarc
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.12.0
+Stable tag: 1.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -183,6 +183,9 @@ The "Reverse DNS (PTR)" check asks your server's own DNS resolver for the revers
 
 == Upgrade Notice ==
 
+= 1.13.0 =
+Site Health now says when another plugin or file has replaced WordPress's wp_mail() function, so the Email Log may miss mail. Also fixes the uninstall cleanup and clarifies the readme. No new requests, nothing new is stored, and no data leaves your site.
+
 = 1.12.0 =
 Adds a hint on the WooCommerce order screen when a Completed order email is missing from the log, and a note that Cc and Bcc are not recorded. No new requests, nothing new is stored, and no data leaves your site.
 
@@ -232,6 +235,12 @@ Adds DKIM and DMARC checks and smarter SPF validation. Removes links to a discon
 The health report no longer sends an email each time it loads. Send a test email to see the "Basic Email Functionality" result. Requires PHP 7.4+.
 
 == Changelog ==
+
+= 1.13.0 =
+
+* New: Site Health shows an informational line when `wp_mail()` is not WordPress's own function, naming the plugin that replaces it where it can be found, and says the Email Log may miss mail it handles. It only reads which file defines `wp_mail()`; no path is printed, nothing is stored and no request is made.
+* Fix: uninstalling now also removes the test email rate limit transients on every site of a network.
+* Docs: the readme now states the log requirements (WordPress 5.9), who sees the order panel, the list limits, the failure alert rules and that the test email is logged.
 
 = 1.12.0 =
 
