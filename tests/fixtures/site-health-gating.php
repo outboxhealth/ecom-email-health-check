@@ -6,6 +6,9 @@
  * Usage: php site-health-gating.php <log: on|off|unsupported> <wp_mail: core|plugin|dropin>
  */
 
+// Never run from a web request.
+'cli' === PHP_SAPI || exit;
+
 require dirname( __DIR__ ) . '/bootstrap.php';
 
 use CodeSir\EmailHealthCheck\Admin\SiteHealth;

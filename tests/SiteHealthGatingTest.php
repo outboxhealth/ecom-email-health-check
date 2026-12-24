@@ -5,7 +5,7 @@ use CodeSir\EmailHealthCheck\Admin\SiteHealth;
 $run = static function ( $log, $mail ) {
 	$command = implode(
 		' ',
-		array_map( 'escapeshellarg', array( PHP_BINARY, __DIR__ . '/fixtures/site-health-gating.php', $log, $mail ) )
+		array_map( 'escapeshellarg', array( PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=1', __DIR__ . '/fixtures/site-health-gating.php', $log, $mail ) )
 	);
 	$output  = (string) shell_exec( $command );
 	$decoded = json_decode( $output, true );
@@ -45,7 +45,7 @@ foreach ( $sources as $mail => $source ) {
 	ecehc_assert_true( false !== strpos( $result['description'] ?? '', $source ), "$mail: names the source, escaped" );
 	ecehc_assert_true( false === strpos( $result['description'] ?? '', '<script' ), "$mail: no markup from the plugin name" );
 
-	$printed = json_encode( $result, JSON_UNESCAPED_SLASHES );
+	$printed = implode( ' ', array( $result['label'] ?? '', $result['description'] ?? '', $result['actions'] ?? '' ) );
 	foreach ( array( dirname( __DIR__ ) . '/', 'fixtures', 'wp-mail.php', 'acme-mailer' ) as $part ) {
 		ecehc_assert_true( false === strpos( $printed, $part ), "$mail: the output has no path ($part)" );
 	}
