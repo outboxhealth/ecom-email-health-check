@@ -51,7 +51,7 @@ Email Health Check looks at how your WordPress or WooCommerce site sends email a
 = Email log and failure alerts =
 
 * **Email Log and statistics:** emails your site sends through WordPress's `wp_mail()` function (WooCommerce, other plugins and WordPress itself) with its source, WooCommerce email type, status and error. Filter by source, status and WooCommerce email type, and see accepted and failed counts for the last 24 hours and 7 days. Only a partly hidden recipient address is stored, never the message. The recipient column comes from the To field only: Cc and Bcc are not recorded there, so the log cannot show whether a copy was included. You can shorten the retention, turn logging off or clear the log.
-* **Emails for this order (WooCommerce):** a read-only panel on the order screen (classic and High-Performance Order Storage) that lists the emails logged for that order, newest first, with time, email type, partly hidden recipient, status and error. Shown only to administrators while the email log is on. Only emails sent after the panel was added are listed, and only for as long as the log keeps them. For an order marked Completed, it also says when the Completed order email is missing from the log although earlier ones were logged. That is a pointer to check, not proof the email was not sent. It makes no requests and stores only the order number in the existing log.
+* **Emails for this order (WooCommerce):** a read-only panel on the order screen (classic and High-Performance Order Storage) that lists the emails logged for that order, newest first, with time, email type, partly hidden recipient, status and error. Shown only to administrators (users with the `manage_options` capability, which WooCommerce's Shop manager role does not have by default) while the email log is on. It lists up to the newest 20 emails for the order. Only emails sent after the panel was added are listed, and only for as long as the log keeps them. For an order marked Completed, it also says when the Completed order email is missing from the log although earlier ones were logged. That is a pointer to check, not proof the email was not sent. It makes no requests and stores only the order number in the existing log.
 * **Failure alerts in wp-admin:** an "Email Health" dashboard widget and a Site Health test warn you when many emails fail, without needing email to work.
 * **Site Health integration:** the same checks appear under Tools > Site Health.
 
@@ -116,6 +116,15 @@ The plugin could not reach a conclusion, so it does not call it a failure. The m
 
 = Why does the log say "Accepted" and not "Delivered"? =
 WordPress can only tell that your mail system took the email without an error. Whether it reached the inbox depends on the receiving server, which this plugin cannot see.
+
+= Which WordPress version does the Email Log need, and how much does it show? =
+The plugin runs on WordPress 5.0 or newer, but the Email Log needs WordPress 5.9 or newer. On older versions nothing is logged, so there are no failure alerts and no "Emails for this order" panel. The Email Log tab lists up to the newest 100 emails that match your filters, 20 per page, and the order panel up to the newest 20 for that order, so an older entry can still be in the log without being listed.
+
+= Can I get an alert by email or Slack when emails fail? =
+No. Failure alerts appear only inside wp-admin: the "Email Health" dashboard widget for administrators and the "Recent email failures" test in Tools > Site Health. The plugin sends no alert email or message. Both need the Email Log to be on, and both flag a problem when, in the last 24 hours, at least 3 emails failed and failures are at least 10% of the logged emails. Developers can change these numbers with the `ecehc_alert_min_failures` and `ecehc_alert_min_rate` filters.
+
+= Does the plugin's own test email appear in the log? =
+Yes, while the Email Log is on. A test sent from the Health Report is logged like other emails, normally with this plugin's name as its source, and it counts in the accepted and failed numbers. As with any email, it may not appear if another plugin takes it over before WordPress sends it.
 
 = Does it work without WooCommerce? =
 Yes. The report, the email log and the alerts work on any WordPress site. The WooCommerce-specific parts (email types and the unpaid orders check) appear only when WooCommerce is active.
