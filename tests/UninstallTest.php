@@ -50,6 +50,29 @@ if ( ! function_exists( 'esc_sql' ) ) {
 
 class Ecehc_Uninstall_Wpdb {
 	public $prefix;
+	public $options = 'wp_options';
+
+	public function esc_like( $text ) {
+		return addcslashes( $text, '_%\\' );
+	}
+
+	public function prepare( $sql, $value ) {
+		return str_replace( '%s', "'" . $value . "'", $sql );
+	}
+
+	// Option names of the current blog that match the query's LIKE pattern ("_" and "%" are wildcards unless escaped).
+	public function get_col( $sql ) {
+		if ( ! preg_match( "/^SELECT option_name FROM wp_options WHERE option_name LIKE '(.*)'$/", $sql, $like ) ) {
+			return array();
+		}
+		preg_match_all( '/\\\\.|./', $like[1], $tokens );
+		$regex = '';
+		foreach ( $tokens[0] as $token ) {
+			$regex .= '%' === $token ? '.*' : ( '_' === $token ? '.' : preg_quote( substr( $token, -1 ), '/' ) );
+		}
+		$names = $GLOBALS['ecehc_uninstall_rows'][ $GLOBALS['ecehc_uninstall_blog'] ] ?? array();
+		return array_values( preg_grep( '/^' . $regex . '$/', $names ) );
+	}
 
 	public function query( $sql ) {
 		ecehc_uninstall_record( 'sql:' . $sql );
@@ -100,6 +123,22 @@ $per_site = array(
 );
 $user_meta = array( 'meta:ecehc_review_prompt', 'meta:ecehc_checklist_hidden', 'meta:ecehc_checklist_saw_log' );
 
+// Test email rate limit: one transient per user, different users on different sites, plus look-alike rows.
+$GLOBALS['ecehc_uninstall_rows'] = array(
+	1 => array(
+		'_transient_ecehc_test_rate_1',
+		'_transient_timeout_ecehc_test_rate_1',
+		'_transient_ecehc_test_rate_27',
+		'_transient_ecehcXtest_rate_1',
+		'_transient_other_plugin',
+	),
+	3 => array( '_transient_ecehc_test_rate_5' ),
+);
+$rate = array(
+	1 => array( 'transient:ecehc_test_rate_1', 'transient:ecehc_test_rate_27' ),
+	3 => array( 'transient:ecehc_test_rate_5' ),
+);
+
 // Three-site network.
 $calls = $ecehc_run_uninstall( array( 1, 2, 3 ), true );
 foreach ( array( 1, 2, 3 ) as $blog ) {
@@ -114,6 +153,16 @@ foreach ( $user_meta as $call ) {
 	ecehc_assert_same( 1, $total, "network: $call once in total" );
 }
 
+foreach ( $rate as $blog => $expected ) {
+	foreach ( $expected as $call ) {
+		ecehc_assert_same( 1, $ecehc_count( $calls, $blog, $call ), "network: blog $blog runs $call once" );
+	}
+}
+$rate_calls = array_filter( $calls, static function ( $c ) {
+	return 0 === strpos( $c[1], 'transient:ecehc_test_rate_' );
+} );
+ecehc_assert_same( 3, count( $rate_calls ), 'network: only the rate limit transients of each site, no look-alikes' );
+
 // Single site.
 $calls = $ecehc_run_uninstall( array( 1 ), false );
 foreach ( $per_site as $call ) {
@@ -122,4 +171,8 @@ foreach ( $per_site as $call ) {
 foreach ( $user_meta as $call ) {
 	ecehc_assert_same( 1, $ecehc_count( $calls, 1, $call ), "single site: $call once" );
 }
-ecehc_assert_same( count( $per_site ) + count( $user_meta ), count( $calls ), 'single site: no other calls' );
+foreach ( $rate[1] as $call ) {
+	ecehc_assert_same( 1, $ecehc_count( $calls, 1, $call ), "single site: $call once" );
+}
+ecehc_assert_same( count( $per_site ) + count( $user_meta ) + count( $rate[1] ), count( $calls ), 'single site: no other calls' );
+unset( $GLOBALS['ecehc_uninstall_rows'] );
