@@ -32,6 +32,11 @@ foreach ( $ecehc_blog_ids as $ecehc_blog_id ) {
 	delete_transient( 'ecehc_plugin_names' );
 	delete_transient( 'ecehc_log_stats_86400' );
 	delete_transient( 'ecehc_log_stats_604800' );
+	// Test email rate limit: one transient per user, so look the names up.
+	$ecehc_rate_rows = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( '_transient_ecehc_test_rate_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	foreach ( $ecehc_rate_rows as $ecehc_rate_row ) {
+		delete_transient( substr( $ecehc_rate_row, strlen( '_transient_' ) ) );
+	}
 	wp_clear_scheduled_hook( 'ecehc_purge_email_log' );
 
 	if ( is_multisite() ) {
