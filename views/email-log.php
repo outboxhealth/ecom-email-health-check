@@ -9,6 +9,7 @@
 
 use CodeSir\EmailHealthCheck\Admin\OrderLink;
 use CodeSir\EmailHealthCheck\Log\EmailLog;
+use CodeSir\EmailHealthCheck\Support\SendErrorHint;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -220,7 +221,13 @@ $ecehc_base_url = add_query_arg(
 							<span class="ecehc-status ecehc-status-pass"><span aria-hidden="true">&#10004;</span> <?php esc_html_e( 'Accepted', 'ecom-email-health-check' ); ?></span>
 						<?php endif; ?>
 					</td>
-					<td><?php echo esc_html( $ecehc_row['error'] ); ?></td>
+					<td>
+						<?php echo esc_html( $ecehc_row['error'] ); ?>
+						<?php $ecehc_hint = EmailLog::STATUS_FAILED === $ecehc_row['status'] ? SendErrorHint::for_error( (string) $ecehc_row['error'] ) : ''; ?>
+						<?php if ( '' !== $ecehc_hint ) : ?>
+							<p class="description"><?php echo esc_html( $ecehc_hint ); ?></p>
+						<?php endif; ?>
+					</td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>

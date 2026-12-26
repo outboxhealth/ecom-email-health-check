@@ -8,6 +8,7 @@
 namespace CodeSir\EmailHealthCheck\Admin;
 
 use CodeSir\EmailHealthCheck\Log\EmailLogger;
+use CodeSir\EmailHealthCheck\Support\SendErrorHint;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -200,7 +201,8 @@ class TestEmailHandler {
 		}
 
 		echo '<div class="notice ecehc-notice notice-error is-dismissible">';
-		echo '<p><strong>' . esc_html__( 'Test email failed to send.', 'ecom-email-health-check' ) . '</strong> ' . esc_html__( 'This is a common issue with standard hosting providers.', 'ecom-email-health-check' ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Test email failed to send.', 'ecom-email-health-check' ) . '</strong>';
+		echo '</p>';
 
 		if ( '' !== $this->outcome['message'] ) {
 			echo '<p>' . esc_html(
@@ -210,6 +212,11 @@ class TestEmailHandler {
 					$this->outcome['message']
 				)
 			) . '</p>';
+		}
+
+		$hint = SendErrorHint::for_error( $this->outcome['message'] );
+		if ( '' !== $hint ) {
+			echo '<p>' . esc_html( $hint ) . '</p>';
 		}
 
 		echo '<p>' . esc_html__( 'Review the checks below, and consider sending your email through an SMTP service or asking your hosting provider whether outgoing email is blocked.', 'ecom-email-health-check' ) . '</p>';
