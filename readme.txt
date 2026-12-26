@@ -39,6 +39,7 @@ Email Health Check looks at how your WordPress or WooCommerce site sends email a
 * **Getting-started checklist:** a short checklist for new installs (send a test email, fix the top failing check, look at the Email Log) that ticks itself off and can be hidden.
 * **"Fix this first" summary:** the top of the report names the one check to fix first (failures before warnings, never a "Not checked" result) with a plain-language next step and a link to its "How to fix this" panel. When every check passes it says so. When the report loads in the background, the summary is also announced to screen readers.
 * **Sending test:** send a test email to your own address or to any inbox you want to try (for example Gmail or Outlook), with an optional subject. The result shows right away, with the error if it failed.
+* **Error hints:** for a few common errors (sign-in refused, cannot connect, PHP mail function, expired or revoked token or secret), the failed test notice and the Email Log add one suggested next step under the error. It does not know every error, and an unrecognised one gets no hint. The hint is worked out on your site when the page is shown. A mail plugin that does not report its errors through WordPress gets no hint, and neither may an error that was translated into a different language from the one you are viewing it in.
 * **Copy support report:** a plain-text summary of your setup (versions, domains, check results, the detected mail provider, recent email counts and, if the blacklist check ran, your server IP address) to paste into a support ticket, with no passwords, message contents or full email addresses. Review it before posting it publicly.
 * **SMTP / mail service:** warns when mail goes out through plain PHP mail, and names the plugin that handles your outgoing email when it finds one.
 * **Sender address, SPF, DKIM and DMARC:** checked for the domain you actually send from, since that is what receivers verify.
@@ -235,6 +236,10 @@ Adds DKIM and DMARC checks and smarter SPF validation. Removes links to a discon
 The health report no longer sends an email each time it loads. Send a test email to see the "Basic Email Functionality" result. Requires PHP 7.4+.
 
 == Changelog ==
+
+= Unreleased =
+
+* New: a failed test email and failed entries in the Email Log show a suggested next step for a few common errors. Other errors get no hint. It replaces the line that blamed hosting providers for every failed test.
 
 = 1.13.0 =
 
