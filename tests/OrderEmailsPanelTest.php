@@ -37,7 +37,8 @@ if ( ! function_exists( 'get_bloginfo' ) ) {
 	}
 }
 if ( ! function_exists( 'current_user_can' ) ) {
-	function current_user_can( $cap ) {
+	function current_user_can( $cap, ...$args ) {
+		$GLOBALS['ecehc_test_caps'][] = array_merge( array( $cap ), $args );
 		return ! empty( $GLOBALS['ecehc_test_can'] );
 	}
 }

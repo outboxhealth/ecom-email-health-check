@@ -4,7 +4,7 @@ Tags: woocommerce, email log, deliverability, dkim, dmarc
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.13.0
+Stable tag: 1.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,31 +35,32 @@ Email Health Check looks at how your WordPress or WooCommerce site sends email a
 
 = Diagnose =
 
-* **Email Health Report:** one page with a Pass, Warning or Fail status for each check. The page opens at once and the checks (including the DNS lookups) run in the background, so slow DNS never holds it up.
-* **Getting-started checklist:** a short checklist for new installs (send a test email, fix the top failing check, look at the Email Log) that ticks itself off and can be hidden.
-* **"Fix this first" summary:** the top of the report names the one check to fix first (failures before warnings, never a "Not checked" result) with a plain-language next step and a link to its "How to fix this" panel. When every check passes it says so. When the report loads in the background, the summary is also announced to screen readers.
-* **Sending test:** send a test email to your own address or to any inbox you want to try (for example Gmail or Outlook), with an optional subject. The result shows right away, with the error if it failed.
-* **Copy support report:** a plain-text summary of your setup (versions, domains, check results, the detected mail provider, recent email counts and, if the blacklist check ran, your server IP address) to paste into a support ticket, with no passwords, message contents or full email addresses. Review it before posting it publicly.
+* **Email Health Report:** one page with a Pass, Warning or Fail status for each check. Checks, including DNS lookups, run in the background after the page opens.
+* **Getting-started checklist:** on new installs, send a test email, fix the top failing check and look at the Email Log. It can be hidden.
+* **"Fix this first" summary:** names the one check to fix first, with a next step.
+* **Sending test:** send a test email to any address, with an optional subject, and see at once whether it failed and why.
+* **Error hints:** a few common errors get a suggested next step in the failed test notice and the Email Log. Unrecognised errors get none. Mail plugins that do not report errors through WordPress, and errors translated into a language other than the one you are viewing, may get none either.
+* **Copy support report:** a plain-text summary of your setup (versions, domains, check results, mail provider, recent email counts and, if the blacklist check ran, your server IP address), with no passwords, message contents or full email addresses. Review it before posting it publicly.
 * **SMTP / mail service:** warns when mail goes out through plain PHP mail, and names the plugin that handles your outgoing email when it finds one.
 * **Sender address, SPF, DKIM and DMARC:** checked for the domain you actually send from, since that is what receivers verify.
 * **Server IP blacklists:** when you send straight from your server (no SMTP service), your IP is looked up on the free DroneBL and PSBL lists.
 * **Reverse DNS (PTR):** when you send straight from your server, its IP address needs a reverse DNS record that resolves back to the same address, which Gmail and Yahoo expect. Your server's own DNS resolver is asked for it; only your host can change it.
-* **WooCommerce email setup:** flags turned-off key emails, a missing new-order recipient, an invalid From address and outdated theme overrides of WooCommerce email templates. It only reads your settings.
-* **"WooCommerce emails not arriving?" panel (WooCommerce):** combines the results below and the last 7 days of the Email Log into the most likely cause and one next step: a broken WooCommerce email setting, recent failed WooCommerce emails, turned-off emails, unpaid orders, no mail service, a From address problem, missing DNS records or a blacklisted server. It says "most likely" because the checks cannot see inside a mailbox. It makes no requests of its own and stores nothing.
-* **Unpaid orders (WooCommerce):** warns when many orders are stuck in "Pending payment" or "Failed". WooCommerce sends no order emails for those, so the real problem may be your payment gateway. Only order counts are read.
+* **WooCommerce email setup:** flags turned-off key emails, a missing new-order recipient, an invalid From address and outdated email template overrides.
+* **"WooCommerce emails not arriving?" panel (WooCommerce):** combines the results with the last 7 days of the Email Log into the most likely cause and one next step. It says "most likely" because the checks cannot see inside a mailbox.
+* **Unpaid orders (WooCommerce):** warns when many orders are stuck in "Pending payment" or "Failed", which can look like missing order emails.
 
 = Email log and failure alerts =
 
-* **Email Log and statistics:** emails your site sends through WordPress's `wp_mail()` function (WooCommerce, other plugins and WordPress itself) with its source, WooCommerce email type, status and error. Filter by source, status and WooCommerce email type, and see accepted and failed counts for the last 24 hours and 7 days. Only a partly hidden recipient address is stored, never the message. The recipient column comes from the To field only: Cc and Bcc are not recorded there, so the log cannot show whether a copy was included. You can shorten the retention, turn logging off or clear the log.
-* **Emails for this order (WooCommerce):** a read-only panel on the order screen (classic and High-Performance Order Storage) that lists the emails logged for that order, newest first, with time, email type, partly hidden recipient, status and error. Shown only to administrators (users with the `manage_options` capability, which WooCommerce's Shop manager role does not have by default) while the email log is on. It lists up to the newest 20 emails for the order. Only emails sent after the panel was added are listed, and only for as long as the log keeps them. For an order marked Completed, it also says when the Completed order email is missing from the log although earlier ones were logged. That is a pointer to check, not proof the email was not sent. It makes no requests and stores only the order number in the existing log.
+* **Email Log and statistics:** emails sent through WordPress's `wp_mail()` function, with source, WooCommerce email type, order number, status and error, plus filters and 24-hour and 7-day counts. Only a partly hidden recipient address is stored, never the message. Cc and Bcc are not recorded. You can shorten the retention, turn logging off or clear the log.
+* **Emails for this order (WooCommerce):** a read-only order-screen panel listing up to 20 emails logged for that order, for users with the `manage_options` capability while the log is on. It can point out a Completed order email missing from the log, which is not proof it was not sent.
 * **Failure alerts in wp-admin:** an "Email Health" dashboard widget and a Site Health test warn you when many emails fail, without needing email to work.
 * **Site Health integration:** the same checks appear under Tools > Site Health. If the Email Log is on and another plugin or file has replaced WordPress's `wp_mail()` function, Site Health also says so, among the passed tests, because that mail may be missing from the log. It does not detect other ways mail can bypass the log.
 
 = Fix =
 
-* **"How to fix this" panels:** failing and warning SPF, DKIM, DMARC and Reverse DNS (PTR) checks show a "How to fix this" panel; for SPF and DMARC it includes a copy-paste DNS record where your provider documents one, for DKIM it says where to generate the record, and all three link to the provider's setup guide where there is one.
-* **Detected hosting:** the panel names your web host when it recognises it (WP Engine, Kinsta, Pantheon, Flywheel, GoDaddy and WordPress.com from the host's own settings; SiteGround and Cloudways when the server's reverse DNS names them) and adds a short note on sending mail and editing DNS there. The note can be hidden if it is not your host.
-* **DNS hosted at:** the panel names the DNS provider of your sending domain when its name servers are recognised (Cloudflare, GoDaddy, Namecheap, Squarespace, Amazon Route 53, Wix, WordPress.com, Hostinger, Bluehost, DigitalOcean), with a note on where records are edited and, for most, a link to the provider's own guide. When the DNS provider and your web host are the same company, one combined "Hosting and DNS" note is shown.
+* **"How to fix this" panels:** for failing and warning DMARC and Reverse DNS (PTR) checks, and for SPF and DKIM when your mail provider is detected. DMARC includes a copy-paste starter record, SPF does where your provider uses an include, and DKIM says where to generate one. SPF, DKIM and DMARC link to the provider's setup guide where there is one.
+* **Detected hosting:** the panel names your web host when it recognises it and adds a note on sending mail and editing DNS there.
+* **DNS hosted at:** the panel names your sending domain's DNS provider when recognised, and says where records are edited.
 
 = WP-CLI =
 
@@ -136,7 +137,7 @@ Recent versions of WooCommerce have this built in: go to WooCommerce > Settings 
 It briefly runs the mail-configuration hooks (`phpmailer_init`) that other plugins register, on a temporary object that never sends anything, to see which ones switch WordPress to SMTP. This stays on your site: no data is sent to any external service. The result is saved for up to 12 hours, and the "Re-check" button refreshes it.
 
 = Does the plugin store personal data? =
-The Email Log keeps, for a few days (7 by default), the time of each email, which plugin sent it, its WooCommerce email type, the order number for WooCommerce order emails, whether it was accepted or failed, the recipient's email domain and a partly hidden address such as j***@example.com, and an error message with any addresses hidden. The order number is shown only to administrators, in the Emails for this order panel on the order screen. It never stores the message, its subject or a full email address. You can turn logging off, shorten the retention or clear the log in the Email Log tab. A suggestion for your privacy policy is added under Settings > Privacy.
+The Email Log keeps, for a few days (7 by default), the time of each email, which plugin sent it, its WooCommerce email type, the order number for WooCommerce order emails, whether it was accepted or failed, the recipient's email domain and a partly hidden address such as j***@example.com, and an error message with any addresses hidden. The order is shown only to administrators: in the Emails for this order panel on the order screen, and in the Order column of the Email Log tab. It never stores the message, its subject or a full email address. You can turn logging off, shorten the retention or clear the log in the Email Log tab. A suggestion for your privacy policy is added under Settings > Privacy.
 
 = Does the email log slow down my site? =
 Each email causes one small database insert. Entries older than the retention period (7 days by default) are deleted by a daily cleanup, which also trims the log to the newest 5,000 entries (developers can change this with the `ecehc_log_max_rows` filter). Between cleanups the log can briefly be larger. The Health Report opens at once and runs its checks, including the DNS lookups, in the background on the plugin's own screen. The same checks also run when you open Tools > Site Health or use WP-CLI.
@@ -161,7 +162,7 @@ Please use the plugin's support forum on WordPress.org: https://wordpress.org/su
 1. The Health Report: each check with a Pass, Warning, Fail or Not checked status and a plain-language message, next to the test email form and the link to WooCommerce's own email preview.
 2. A failing SPF check opened to its "How to fix this" panel, which shows a copy-paste DNS record and a link to your mail provider's official guide where one is documented.
 3. The Email Log tab: accepted and failed counts for the last 24 hours and 7 days, the last failure, and breakdowns by source and by WooCommerce email type.
-4. The latest emails list with time, source, WooCommerce email type, partly hidden recipient, status and error, filterable by source, status and WooCommerce email type.
+4. The latest emails list with time, source, WooCommerce email type, order number, partly hidden recipient, status and error, filterable by source, status and WooCommerce email type.
 5. The "Email Health" dashboard widget showing a "Needs attention" status, the last 24 hours' counts and the last failure, inside wp-admin.
 6. The "Recent email failures" test in Tools > Site Health, so a problem shows up without opening the plugin.
 
@@ -182,6 +183,9 @@ The "Reverse DNS (PTR)" check asks your server's own DNS resolver for the revers
 **Guide links (outboxhealth.com).** The "How to fix this" panel of a failing or warning SPF, DKIM or DMARC check shows a plain text link, "Plain-language guide (outboxhealth.com)", to a guide under https://outboxhealth.com/guides/. The plugin makes no request to that site and sends it no data. outboxhealth.com receives a visit only if you click the link, and is covered by its own privacy policy: https://outboxhealth.com/privacy/. To hide these links, return false from the `ecehc_show_guide_links` filter.
 
 == Upgrade Notice ==
+
+= 1.14.0 =
+Suggests a next step for a few common send errors, and shows order numbers in the Email Log. No new requests, nothing new is stored, and no data leaves your site.
 
 = 1.13.0 =
 Site Health now says when another plugin or file has replaced WordPress's wp_mail() function, so the Email Log may miss mail. Also fixes the uninstall cleanup and clarifies the readme. No new requests, nothing new is stored, and no data leaves your site.
@@ -235,6 +239,12 @@ Adds DKIM and DMARC checks and smarter SPF validation. Removes links to a discon
 The health report no longer sends an email each time it loads. Send a test email to see the "Basic Email Functionality" result. Requires PHP 7.4+.
 
 == Changelog ==
+
+= 1.14.0 =
+
+* New: the Email Log list shows the order number for WooCommerce order emails, linked for users who can open the order.
+* New: a failed test email and failed entries in the Email Log show a suggested next step for a few common errors. Other errors get no hint. It replaces the line that blamed hosting providers for every failed test.
+* Docs: shorter feature descriptions, so WordPress.org no longer cuts off the External services section.
 
 = 1.13.0 =
 

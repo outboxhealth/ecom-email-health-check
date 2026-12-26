@@ -7,7 +7,9 @@
  * @package CodeSir\EmailHealthCheck
  */
 
+use CodeSir\EmailHealthCheck\Admin\OrderLink;
 use CodeSir\EmailHealthCheck\Log\EmailLog;
+use CodeSir\EmailHealthCheck\Support\SendErrorHint;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -168,6 +170,7 @@ $ecehc_base_url = add_query_arg(
 				<th scope="col"><?php esc_html_e( 'Time', 'ecom-email-health-check' ); ?></th>
 				<th scope="col"><?php esc_html_e( 'Source', 'ecom-email-health-check' ); ?></th>
 				<th scope="col"><?php esc_html_e( 'WooCommerce email', 'ecom-email-health-check' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Order', 'ecom-email-health-check' ); ?></th>
 				<th scope="col"><?php esc_html_e( 'Recipient', 'ecom-email-health-check' ); ?></th>
 				<th scope="col"><?php esc_html_e( 'Status', 'ecom-email-health-check' ); ?></th>
 				<th scope="col"><?php esc_html_e( 'Error', 'ecom-email-health-check' ); ?></th>
@@ -176,7 +179,7 @@ $ecehc_base_url = add_query_arg(
 			<tbody>
 			<?php if ( ! $result['rows'] ) : ?>
 				<tr>
-					<td colspan="6">
+					<td colspan="7">
 						<?php
 						echo esc_html(
 							array_filter( $filters )
@@ -188,10 +191,28 @@ $ecehc_base_url = add_query_arg(
 				</tr>
 			<?php endif; ?>
 			<?php foreach ( $result['rows'] as $ecehc_row ) : ?>
+				<?php $ecehc_order = OrderLink::for_id( (int) ( $ecehc_row['order_id'] ?? 0 ) ); ?>
 				<tr>
 					<td><?php echo esc_html( get_date_from_gmt( $ecehc_row['created_at'], 'Y-m-d H:i:s' ) ); ?></td>
 					<td><?php echo esc_html( $ecehc_row['source_label'] ); ?></td>
 					<td><?php echo esc_html( '' !== $ecehc_row['email_type_label'] ? $ecehc_row['email_type_label'] : '-' ); ?></td>
+					<td>
+						<?php if ( ! $ecehc_order ) : ?>
+							-
+						<?php elseif ( '' !== $ecehc_order['url'] ) : ?>
+							<a href="<?php echo esc_url( $ecehc_order['url'] ); ?>">
+								<?php
+								/* translators: %s: order number */
+								echo esc_html( sprintf( __( 'Order #%s', 'ecom-email-health-check' ), $ecehc_order['number'] ) );
+								?>
+							</a>
+						<?php else : ?>
+							<?php
+							/* translators: %s: order number */
+							echo esc_html( sprintf( __( 'Order #%s', 'ecom-email-health-check' ), $ecehc_order['number'] ) );
+							?>
+						<?php endif; ?>
+					</td>
 					<td><?php echo esc_html( '' !== $ecehc_row['recipient'] ? $ecehc_row['recipient'] : '-' ); ?></td>
 					<td>
 						<?php if ( EmailLog::STATUS_FAILED === $ecehc_row['status'] ) : ?>
@@ -200,7 +221,13 @@ $ecehc_base_url = add_query_arg(
 							<span class="ecehc-status ecehc-status-pass"><span aria-hidden="true">&#10004;</span> <?php esc_html_e( 'Accepted', 'ecom-email-health-check' ); ?></span>
 						<?php endif; ?>
 					</td>
-					<td><?php echo esc_html( $ecehc_row['error'] ); ?></td>
+					<td>
+						<?php echo esc_html( $ecehc_row['error'] ); ?>
+						<?php $ecehc_hint = EmailLog::STATUS_FAILED === $ecehc_row['status'] ? SendErrorHint::for_error( (string) $ecehc_row['error'] ) : ''; ?>
+						<?php if ( '' !== $ecehc_hint ) : ?>
+							<p class="description"><?php echo esc_html( $ecehc_hint ); ?></p>
+						<?php endif; ?>
+					</td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>
