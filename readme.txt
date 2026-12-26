@@ -4,7 +4,7 @@ Tags: woocommerce, email log, deliverability, dkim, dmarc
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.13.0
+Stable tag: 1.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,7 +162,7 @@ Please use the plugin's support forum on WordPress.org: https://wordpress.org/su
 1. The Health Report: each check with a Pass, Warning, Fail or Not checked status and a plain-language message, next to the test email form and the link to WooCommerce's own email preview.
 2. A failing SPF check opened to its "How to fix this" panel, which shows a copy-paste DNS record and a link to your mail provider's official guide where one is documented.
 3. The Email Log tab: accepted and failed counts for the last 24 hours and 7 days, the last failure, and breakdowns by source and by WooCommerce email type.
-4. The latest emails list with time, source, WooCommerce email type, partly hidden recipient, status and error, filterable by source, status and WooCommerce email type.
+4. The latest emails list with time, source, WooCommerce email type, order number, partly hidden recipient, status and error, filterable by source, status and WooCommerce email type.
 5. The "Email Health" dashboard widget showing a "Needs attention" status, the last 24 hours' counts and the last failure, inside wp-admin.
 6. The "Recent email failures" test in Tools > Site Health, so a problem shows up without opening the plugin.
 
@@ -183,6 +183,9 @@ The "Reverse DNS (PTR)" check asks your server's own DNS resolver for the revers
 **Guide links (outboxhealth.com).** The "How to fix this" panel of a failing or warning SPF, DKIM or DMARC check shows a plain text link, "Plain-language guide (outboxhealth.com)", to a guide under https://outboxhealth.com/guides/. The plugin makes no request to that site and sends it no data. outboxhealth.com receives a visit only if you click the link, and is covered by its own privacy policy: https://outboxhealth.com/privacy/. To hide these links, return false from the `ecehc_show_guide_links` filter.
 
 == Upgrade Notice ==
+
+= 1.14.0 =
+Suggests a next step for a few common send errors, and shows order numbers in the Email Log. No new requests, nothing new is stored, and no data leaves your site.
 
 = 1.13.0 =
 Site Health now says when another plugin or file has replaced WordPress's wp_mail() function, so the Email Log may miss mail. Also fixes the uninstall cleanup and clarifies the readme. No new requests, nothing new is stored, and no data leaves your site.
@@ -237,9 +240,11 @@ The health report no longer sends an email each time it loads. Send a test email
 
 == Changelog ==
 
-= Unreleased =
+= 1.14.0 =
 
+* New: the Email Log list shows the order number for WooCommerce order emails, linked for users who can open the order.
 * New: a failed test email and failed entries in the Email Log show a suggested next step for a few common errors. Other errors get no hint. It replaces the line that blamed hosting providers for every failed test.
+* Docs: shorter feature descriptions, so WordPress.org no longer cuts off the External services section.
 
 = 1.13.0 =
 
