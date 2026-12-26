@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T18:48:26+00:00\n"
+"POT-Creation-Date: 2026-12-26T18:50:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ecom-email-health-check\n"
@@ -259,12 +259,12 @@ msgid "Test email failed to send."
 msgstr ""
 
 #. translators: %s: error message from the mail system
-#: includes/Admin/TestEmailHandler.php:215
+#: includes/Admin/TestEmailHandler.php:211
 #, php-format
 msgid "The mail system said: %s"
 msgstr ""
 
-#: includes/Admin/TestEmailHandler.php:221
+#: includes/Admin/TestEmailHandler.php:222
 msgid "Review the checks below, and consider sending your email through an SMTP service or asking your hosting provider whether outgoing email is blocked."
 msgstr ""
 
@@ -790,7 +790,7 @@ msgid "Copy the DKIM records from your %s dashboard (its domain authentication o
 msgstr ""
 
 #: includes/Support/SendErrorHint.php:31
-msgid "This usually means the mail account's token or secret has expired or was revoked. Check the connection in your mail plugin's settings."
+msgid "This usually means a token, client ID or secret for the mail account is wrong, expired or revoked. Check the connection in your mail plugin's settings."
 msgstr ""
 
 #: includes/Support/SendErrorHint.php:35

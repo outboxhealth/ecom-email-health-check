@@ -28,7 +28,7 @@ class SendErrorHint {
 		// OAuth 2.0 error codes (RFC 6749, section 5.2). Checked first: they are
 		// more specific than the sign-in message that may surround them.
 		if ( preg_match( '/\binvalid_(?:grant|client)\b/i', $error ) ) {
-			return __( 'This usually means the mail account\'s token or secret has expired or was revoked. Check the connection in your mail plugin\'s settings.', 'ecom-email-health-check' );
+			return __( 'This usually means a token, client ID or secret for the mail account is wrong, expired or revoked. Check the connection in your mail plugin\'s settings.', 'ecom-email-health-check' );
 		}
 
 		if ( self::contains_phpmailer_message( $error, 'SMTP Error: Could not authenticate.' ) ) {
