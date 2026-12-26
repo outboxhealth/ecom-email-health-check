@@ -12,8 +12,8 @@ ecehc_assert_same( true, false !== strpos( $ecehc_hint( 'SMTP connect() failed. 
 ecehc_assert_same( true, false !== strpos( $ecehc_hint( 'Could not instantiate mail function.' ), 'PHP' ), 'PHP mail function' );
 
 // OAuth 2.0 codes win over the surrounding sign-in message.
-ecehc_assert_same( true, false !== strpos( $ecehc_hint( '{"error":"invalid_grant"}' ), 'token or secret' ), 'invalid_grant' );
-ecehc_assert_same( true, false !== strpos( $ecehc_hint( 'SMTP Error: Could not authenticate. invalid_client' ), 'token or secret' ), 'invalid_client' );
+ecehc_assert_same( true, false !== strpos( $ecehc_hint( '{"error":"invalid_grant"}' ), 'client ID or secret' ), 'invalid_grant' );
+ecehc_assert_same( true, false !== strpos( $ecehc_hint( 'SMTP Error: Could not authenticate. invalid_client' ), 'client ID or secret' ), 'invalid_client' );
 
 // Anything else gets no hint.
 foreach ( array(
