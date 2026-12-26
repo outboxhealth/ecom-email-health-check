@@ -36,10 +36,10 @@ Email Health Check looks at how your WordPress or WooCommerce site sends email a
 = Diagnose =
 
 * **Email Health Report:** one page with a Pass, Warning or Fail status for each check. Checks, including DNS lookups, run in the background after the page opens.
-* **Getting-started checklist:** send a test email, fix the top failing check and look at the Email Log. It can be hidden.
+* **Getting-started checklist:** on new installs, send a test email, fix the top failing check and look at the Email Log. It can be hidden.
 * **"Fix this first" summary:** names the one check to fix first, with a next step.
 * **Sending test:** send a test email to any address, with an optional subject, and see at once whether it failed and why.
-* **Error hints:** a few common errors get a suggested next step in the failed test notice and the Email Log. Unrecognised errors get none, as may mail plugins that do not report errors through WordPress, or errors translated into a language other than the one you are viewing.
+* **Error hints:** a few common errors get a suggested next step in the failed test notice and the Email Log. Unrecognised errors get none. Mail plugins that do not report errors through WordPress, and errors translated into a language other than the one you are viewing, may get none either.
 * **Copy support report:** a plain-text summary of your setup (versions, domains, check results, mail provider, recent email counts and, if the blacklist check ran, your server IP address), with no passwords, message contents or full email addresses. Review it before posting it publicly.
 * **SMTP / mail service:** warns when mail goes out through plain PHP mail, and names the plugin that handles your outgoing email when it finds one.
 * **Sender address, SPF, DKIM and DMARC:** checked for the domain you actually send from, since that is what receivers verify.
@@ -47,18 +47,18 @@ Email Health Check looks at how your WordPress or WooCommerce site sends email a
 * **Reverse DNS (PTR):** when you send straight from your server, its IP address needs a reverse DNS record that resolves back to the same address, which Gmail and Yahoo expect. Your server's own DNS resolver is asked for it; only your host can change it.
 * **WooCommerce email setup:** flags turned-off key emails, a missing new-order recipient, an invalid From address and outdated email template overrides.
 * **"WooCommerce emails not arriving?" panel (WooCommerce):** combines the results with the last 7 days of the Email Log into the most likely cause and one next step. It says "most likely" because the checks cannot see inside a mailbox.
-* **Unpaid orders (WooCommerce):** warns when many orders are stuck in "Pending payment" or "Failed", which send no order emails.
+* **Unpaid orders (WooCommerce):** warns when many orders are stuck in "Pending payment" or "Failed", which can look like missing order emails.
 
 = Email log and failure alerts =
 
 * **Email Log and statistics:** emails sent through WordPress's `wp_mail()` function, with source, WooCommerce email type, order number, status and error, plus filters and 24-hour and 7-day counts. Only a partly hidden recipient address is stored, never the message. Cc and Bcc are not recorded. You can shorten the retention, turn logging off or clear the log.
-* **Emails for this order (WooCommerce):** a read-only order-screen panel listing up to 20 logged emails, for users with the `manage_options` capability while the log is on. It can point out a Completed order email missing from the log, which is not proof it was not sent.
+* **Emails for this order (WooCommerce):** a read-only order-screen panel listing up to 20 emails logged for that order, for users with the `manage_options` capability while the log is on. It can point out a Completed order email missing from the log, which is not proof it was not sent.
 * **Failure alerts in wp-admin:** an "Email Health" dashboard widget and a Site Health test warn you when many emails fail, without needing email to work.
 * **Site Health integration:** the same checks appear under Tools > Site Health. If the Email Log is on and another plugin or file has replaced WordPress's `wp_mail()` function, Site Health also says so, among the passed tests, because that mail may be missing from the log. It does not detect other ways mail can bypass the log.
 
 = Fix =
 
-* **"How to fix this" panels:** for failing and warning SPF, DKIM, DMARC and Reverse DNS (PTR) checks. Where your provider documents it, SPF and DMARC include a copy-paste record; DKIM says where to generate one. SPF, DKIM and DMARC link to the provider's setup guide where there is one.
+* **"How to fix this" panels:** for failing and warning DMARC and Reverse DNS (PTR) checks, and for SPF and DKIM when your mail provider is detected. DMARC includes a copy-paste starter record, SPF does where your provider uses an include, and DKIM says where to generate one. SPF, DKIM and DMARC link to the provider's setup guide where there is one.
 * **Detected hosting:** the panel names your web host when it recognises it and adds a note on sending mail and editing DNS there.
 * **DNS hosted at:** the panel names your sending domain's DNS provider when recognised, and says where records are edited.
 
