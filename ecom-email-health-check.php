@@ -1,13 +1,14 @@
 <?php
 /**
  * Plugin Name: Email Health Check & Log for WooCommerce – SPF, DKIM, DMARC & Alerts
- * Plugin URI:  https://github.com/codesir-co/ecom-email-health-check
+ * Plugin URI:  https://outboxhealth.com/plugin/
  * Description: Email log, SPF/DKIM/DMARC checks and failure alerts. Find out why WooCommerce order emails go to spam or never arrive.
  * Version:     1.14.0
  * Requires PHP: 7.4
  * WC requires at least: 8.0
  * WC tested up to: 11.2
- * Author:      CodeSir
+ * Author:      OutboxHealth
+ * Author URI:  https://outboxhealth.com/
  * License:     GPL-2.0+
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: ecom-email-health-check
