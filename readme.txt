@@ -1,5 +1,5 @@
 === Email Health Check & Log for WooCommerce – SPF, DKIM, DMARC & Alerts ===
-Contributors: engahmeds3ed
+Contributors: outboxhealth, engahmeds3ed
 Tags: woocommerce, email log, deliverability, dkim, dmarc
 Requires at least: 5.0
 Requires PHP: 7.4
