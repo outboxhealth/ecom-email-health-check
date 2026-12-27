@@ -1,7 +1,7 @@
 # Email Health Check & Log for WooCommerce – SPF, DKIM, DMARC & Alerts
 
 [![WordPress Plugin Version](https://img.shields.io/wordpress/plugin/v/ecom-email-health-check.svg)](https://wordpress.org/plugins/ecom-email-health-check/)
-[![License](https://img.shields.io/github/license/codesir-co/ecom-email-health-check)](LICENSE)
+[![License](https://img.shields.io/github/license/outboxhealth/ecom-email-health-check)](LICENSE)
 
 Email log, SPF/DKIM/DMARC checks and failure alerts. Find out why WooCommerce order emails go to spam or never arrive.
 

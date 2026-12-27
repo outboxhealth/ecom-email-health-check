@@ -22,8 +22,8 @@ msgstr "فحص صحة البريد الإلكتروني وسجله لـ WooComme
 
 #. Plugin URI of the plugin
 #: ecom-email-health-check.php
-msgid "https://github.com/codesir-co/ecom-email-health-check"
-msgstr "https://github.com/codesir-co/ecom-email-health-check"
+msgid "https://outboxhealth.com/plugin/"
+msgstr "https://outboxhealth.com/plugin/"
 
 #. Description of the plugin
 #: ecom-email-health-check.php
