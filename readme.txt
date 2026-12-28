@@ -246,7 +246,7 @@ The health report no longer sends an email each time it loads. Send a test email
 = Unreleased =
 
 * New: failed emails in the "Emails for this order" panel show the same suggested next step as the Email Log.
-* New: a suggested next step for "SMTP Error: data not accepted." It names no cause and points to the mail service's log. Other errors still get no hint.
+* New: a suggested next step for "SMTP Error: data not accepted." It names no cause and points to the mail service's log. Unrecognised errors still get no hint.
 
 = 1.14.1 =
 
