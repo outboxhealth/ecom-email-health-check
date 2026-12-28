@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T18:50:37+00:00\n"
+"POT-Creation-Date: 2026-12-28T11:46:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ecom-email-health-check\n"
@@ -32,6 +32,11 @@ msgstr ""
 #. Author of the plugin
 #: ecom-email-health-check.php
 msgid "OutboxHealth"
+msgstr ""
+
+#. Author URI of the plugin
+#: ecom-email-health-check.php
+msgid "https://outboxhealth.com/"
 msgstr ""
 
 #: includes/Admin/AdminPage.php:28
@@ -159,7 +164,7 @@ msgstr ""
 #: includes/Admin/SiteHealth.php:135
 #: includes/Admin/SiteHealth.php:204
 #: views/email-log.php:98
-#: views/order-emails.php:53
+#: views/order-emails.php:54
 msgid "Email"
 msgstr ""
 
@@ -805,6 +810,10 @@ msgstr ""
 msgid "PHP's mail function did not take the message. This is usually a server setting: check with your host that PHP mail is enabled, or send through an SMTP service."
 msgstr ""
 
+#: includes/Support/SendErrorHint.php:49
+msgid "The mail server did not accept the message. Look for the server's reply in your mail service's log: it may say why."
+msgstr ""
+
 #: includes/Support/WooDiagnosis.php:83
 msgid "None of the checks points to a clear cause."
 msgstr ""
@@ -1055,7 +1064,7 @@ msgstr ""
 #: views/email-log.php:98
 #: views/email-log.php:146
 #: views/email-log.php:221
-#: views/order-emails.php:71
+#: views/order-emails.php:76
 msgid "Accepted"
 msgstr ""
 
@@ -1063,7 +1072,7 @@ msgstr ""
 #: views/email-log.php:98
 #: views/email-log.php:147
 #: views/email-log.php:219
-#: views/order-emails.php:66
+#: views/order-emails.php:67
 msgid "Failed"
 msgstr ""
 
@@ -1087,7 +1096,7 @@ msgstr ""
 
 #: views/email-log.php:143
 #: views/email-log.php:175
-#: views/order-emails.php:55
+#: views/order-emails.php:56
 #: views/report-card.php:72
 msgid "Status"
 msgstr ""
@@ -1117,7 +1126,7 @@ msgid "Logged emails, newest first"
 msgstr ""
 
 #: views/email-log.php:170
-#: views/order-emails.php:52
+#: views/order-emails.php:53
 msgid "Time"
 msgstr ""
 
@@ -1130,7 +1139,7 @@ msgid "Order"
 msgstr ""
 
 #: views/email-log.php:174
-#: views/order-emails.php:54
+#: views/order-emails.php:55
 msgid "Recipient"
 msgstr ""
 
@@ -1167,7 +1176,7 @@ msgstr ""
 
 #. translators: %d: number of emails shown at most
 #: views/email-log.php:262
-#: views/order-emails.php:84
+#: views/order-emails.php:89
 #, php-format
 msgid "The newest %d emails are shown."
 msgstr ""
@@ -1210,29 +1219,29 @@ msgstr ""
 msgid "Delete all logged emails? This cannot be undone."
 msgstr ""
 
-#: views/order-emails.php:18
+#: views/order-emails.php:19
 msgid "Completed order email not in the log"
 msgstr ""
 
 #. translators: %s: date and time the order was marked Completed
-#: views/order-emails.php:23
+#: views/order-emails.php:24
 #, php-format
 msgid "This order was marked Completed on %s. The log has earlier Completed order emails, but none for this order, so it may not have been sent. It can also mean the log was off at the time, or the status was changed without sending emails."
 msgstr ""
 
 #. translators: %d: number of days log entries are kept
-#: views/order-emails.php:36
+#: views/order-emails.php:37
 #, php-format
 msgid "No emails are logged for this order. Only emails sent after this feature was added are recorded, and entries are kept for %d day."
 msgid_plural "No emails are logged for this order. Only emails sent after this feature was added are recorded, and entries are kept for %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: views/order-emails.php:49
+#: views/order-emails.php:50
 msgid "Emails logged for this order, newest first"
 msgstr ""
 
-#: views/order-emails.php:92
+#: views/order-emails.php:97
 msgid "View in Email Log"
 msgstr ""
 

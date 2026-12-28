@@ -28,8 +28,9 @@ spl_autoload_register(
 
 $GLOBALS['ecehc_test_options'] = array();
 
-function __( $text ) {
-	return $text;
+// Tests can set translations of WordPress core's strings (the 'default' text domain).
+function __( $text, $domain = 'default' ) {
+	return 'default' === $domain ? ( $GLOBALS['ecehc_test_translations'][ $text ] ?? $text ) : $text;
 }
 
 function _n( $single, $plural, $number ) {

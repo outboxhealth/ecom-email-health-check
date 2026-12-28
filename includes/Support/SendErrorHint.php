@@ -43,6 +43,12 @@ class SendErrorHint {
 			return __( 'PHP\'s mail function did not take the message. This is usually a server setting: check with your host that PHP mail is enabled, or send through an SMTP service.', 'ecom-email-health-check' );
 		}
 
+		// Many causes are possible, so the hint names none. Spelled as in WordPress
+		// core's string (PHPMailer has a lowercase "data"), so its translation is found.
+		if ( self::contains_phpmailer_message( $error, 'SMTP Error: Data not accepted.' ) ) {
+			return __( 'The mail server did not accept the message. Look for the server\'s reply in your mail service\'s log: it may say why.', 'ecom-email-health-check' );
+		}
+
 		return '';
 	}
 
@@ -51,7 +57,7 @@ class SendErrorHint {
 	 * PHPMailer writes it) or translated by WordPress (WP_PHPMailer, since 6.8).
 	 *
 	 * @param string $error   Error message.
-	 * @param string $message PHPMailer's English message.
+	 * @param string $message The message in English, spelled as in WP_PHPMailer.
 	 */
 	private static function contains_phpmailer_message( string $error, string $message ): bool {
 		if ( false !== stripos( $error, $message ) ) {
