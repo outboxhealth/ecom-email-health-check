@@ -64,4 +64,11 @@ Re-run this on each WordPress beta/RC and on every WooCommerce major release, th
 
 ## Live preview (WordPress Playground)
 
-`.wordpress-org/blueprints/blueprint.json` powers the "Live Preview" button on the WordPress.org listing. It installs the released plugin from wordpress.org and opens the Email Health Check page. To try a branch's blueprint, open `https://playground.wordpress.net/?blueprint-url=<raw GitHub URL of the file on that branch>`. It always installs the released version, not the branch code. Playground cannot send real mail, so the sending and DNS checks show sandbox results.
+`.wordpress-org/blueprints/blueprint.json` powers the "Live Preview" button on the WordPress.org listing. It installs and activates WooCommerce and the released plugin from wordpress.org, then opens the Email Health Check page. It skips WooCommerce's setup wizard and its one-time activation redirect, which would otherwise take over the landing page. To try a branch's blueprint, open `https://playground.wordpress.net/#` followed by the base64 of the file. It always installs the released version, not the branch code.
+
+Seen in Playground with 1.14.1 (2027-01-01):
+
+- Works: the report, the WooCommerce checks, "Send Test Email" (accepted by the sandbox; no real mail leaves it) and the Email Log entry for it.
+- Misleading: Playground's `dns_get_record()` returns no records for any domain, so SPF and DMARC show "Fail" and the report leads with "Fix this first". The blacklist and reverse DNS checks say "Skipped on the command line" because Playground runs PHP as `cli`.
+
+Keep the preview non-public on WordPress.org while those false failures show.
