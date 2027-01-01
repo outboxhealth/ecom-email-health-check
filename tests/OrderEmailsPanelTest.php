@@ -137,8 +137,10 @@ class Ecehc_Panel_Wpdb {
 	}
 
 	public function get_results( $sql, $output = null ) {
-		return array();
+		return $this->rows;
 	}
+
+	public $rows = array();
 }
 
 $wpdb            = new Ecehc_Panel_Wpdb();
@@ -206,6 +208,29 @@ $GLOBALS['ecehc_test_can'] = false;
 $wpdb->args                = null;
 ecehc_assert_same( '', $render( new WC_Order( 43 ) ), 'render outputs nothing without manage_options' );
 ecehc_assert_same( null, $wpdb->args, 'render runs no query without manage_options' );
+
+// The suggested next step under a failed email's error.
+$GLOBALS['ecehc_test_can'] = true;
+$render_row                = static function ( $status, $error ) use ( $render, $wpdb ) {
+	$wpdb->rows = array(
+		array(
+			'created_at'       => '2026-12-28 10:00:00',
+			'email_type_label' => 'New order',
+			'recipient'        => 'j***@example.com',
+			'status'           => $status,
+			'error'            => $error,
+		),
+	);
+	return $render( new WC_Order( 45 ) );
+};
+$row_html = $render_row( 'failed', 'SMTP Error: data not accepted.' );
+ecehc_assert_true( false !== strpos( $row_html, 'SMTP Error: data not accepted.' ), 'the panel still shows the error itself' );
+ecehc_assert_true( false !== strpos( $row_html, '<p class="description">The mail server did not accept the message.' ), 'the panel shows the hint for a failed email' );
+ecehc_assert_true( false !== strpos( $render_row( 'failed', 'SMTP Error: Could not authenticate.' ), 'refused the sign-in' ), 'the panel shows the existing hints too' );
+ecehc_assert_true( false === strpos( $render_row( 'failed', '550 5.7.1 Message rejected' ), 'class="description"' ), 'no hint for an unrecognised error' );
+ecehc_assert_true( false === strpos( $render_row( 'failed', '' ), 'class="description"' ), 'no hint without an error message' );
+ecehc_assert_true( false === strpos( $render_row( 'sent', 'SMTP Error: data not accepted.' ), 'class="description"' ), 'no hint for an accepted email' );
+$wpdb->rows = array();
 
 // The "Completed order email not in the log" line.
 ecehc_assert_true( false === strpos( $html, 'not in the log' ), 'no hint for an order without a completion time' );

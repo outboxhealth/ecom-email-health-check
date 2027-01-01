@@ -8,6 +8,7 @@
  */
 
 use CodeSir\EmailHealthCheck\Log\EmailLog;
+use CodeSir\EmailHealthCheck\Support\SendErrorHint;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -66,6 +67,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<strong><span aria-hidden="true">&#10006;</span> <?php esc_html_e( 'Failed', 'ecom-email-health-check' ); ?></strong>
 						<?php if ( '' !== $ecehc_row['error'] ) : ?>
 							<br><?php echo esc_html( $ecehc_row['error'] ); ?>
+						<?php endif; ?>
+						<?php $ecehc_hint = SendErrorHint::for_error( (string) $ecehc_row['error'] ); ?>
+						<?php if ( '' !== $ecehc_hint ) : ?>
+							<p class="description"><?php echo esc_html( $ecehc_hint ); ?></p>
 						<?php endif; ?>
 					<?php else : ?>
 						<strong><span aria-hidden="true">&#10004;</span> <?php esc_html_e( 'Accepted', 'ecom-email-health-check' ); ?></strong>

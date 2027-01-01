@@ -39,7 +39,7 @@ Email Health Check looks at how your WordPress or WooCommerce site sends email a
 * **Getting-started checklist:** on new installs, send a test email, fix the top failing check and look at the Email Log. It can be hidden.
 * **"Fix this first" summary:** names the one check to fix first, with a next step.
 * **Sending test:** send a test email to any address, with an optional subject, and see at once whether it failed and why.
-* **Error hints:** a few common errors get a suggested next step in the failed test notice and the Email Log. Unrecognised errors get none. Mail plugins that do not report errors through WordPress, and errors translated into a language other than the one you are viewing, may get none either.
+* **Error hints:** a few common errors get a suggested next step in the failed test notice, the Email Log and the Emails for this order panel. Unrecognised errors get none. Mail plugins that do not report errors through WordPress, and errors translated into a language other than the one you are viewing, may get none either.
 * **Copy support report:** a plain-text summary of your setup (versions, domains, check results, mail provider, recent email counts and, if the blacklist check ran, your server IP address), with no passwords, message contents or full email addresses. Review it before posting it publicly.
 * **SMTP / mail service:** warns when mail goes out through plain PHP mail, and names the plugin that handles your outgoing email when it finds one.
 * **Sender address, SPF, DKIM and DMARC:** checked for the domain you actually send from, since that is what receivers verify.
@@ -242,6 +242,11 @@ Adds DKIM and DMARC checks and smarter SPF validation. Removes links to a discon
 The health report no longer sends an email each time it loads. Send a test email to see the "Basic Email Functionality" result. Requires PHP 7.4+.
 
 == Changelog ==
+
+= Unreleased =
+
+* New: failed emails in the "Emails for this order" panel show the same suggested next step as the Email Log.
+* New: a suggested next step for "SMTP Error: data not accepted." It names no cause and points to the mail service's log. Unrecognised errors still get no hint.
 
 = 1.14.1 =
 
