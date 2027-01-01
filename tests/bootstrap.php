@@ -26,6 +26,8 @@ spl_autoload_register(
 	}
 );
 
+require __DIR__ . '/dns-fake.php';
+
 $GLOBALS['ecehc_test_options'] = array();
 
 // Tests can set translations of WordPress core's strings (the 'default' text domain).

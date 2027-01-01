@@ -14,6 +14,9 @@ class Dns {
 	/** @var bool|null Cached result of the DNS sanity probe. */
 	private static $lookups_work = null;
 
+	/** @var bool|null Cached result of the probe that an empty answer can be trusted. */
+	private static $answers_work = null;
+
 	/**
 	 * TXT record strings for a host name.
 	 *
@@ -32,6 +35,10 @@ class Dns {
 			// normal "no record" answer. Only treat it as unavailable if DNS fails for the
 			// site's own domain as well.
 			return ( Domain::site_domain() !== $host && self::lookups_work() ) ? array() : null;
+		}
+
+		if ( array() === $records ) {
+			return self::empty_answer();
 		}
 
 		$txt = array();
@@ -62,6 +69,10 @@ class Dns {
 			return self::lookups_work() ? array() : null;
 		}
 
+		if ( array() === $records ) {
+			return self::empty_answer();
+		}
+
 		$ips = array();
 		foreach ( $records as $record ) {
 			if ( isset( $record['ip'] ) ) {
@@ -88,6 +99,10 @@ class Dns {
 		if ( false === $records ) {
 			// Same ambiguity as txt_records(): false also means the name does not exist.
 			return self::lookups_work() ? array() : null;
+		}
+
+		if ( array() === $records ) {
+			return self::empty_answer();
 		}
 
 		$hosts = array();
@@ -123,6 +138,10 @@ class Dns {
 			return self::lookups_work() ? array() : null;
 		}
 
+		if ( array() === $records ) {
+			return self::empty_answer();
+		}
+
 		$names = array();
 		foreach ( $records as $record ) {
 			$name = isset( $record['target'] ) ? strtolower( rtrim( trim( (string) $record['target'] ), '.' ) ) : '';
@@ -137,6 +156,23 @@ class Dns {
 		}
 
 		return $names;
+	}
+
+	/**
+	 * What an empty answer means. Some environments (WordPress Playground, for one) answer every
+	 * lookup with nothing, so "no records" is only believed if a name that certainly has records
+	 * returns some: the name servers of the "com" zone. Probed once per request, and only after
+	 * an empty answer.
+	 *
+	 * @return array|null Empty array for "no such record", null if DNS lookups are unavailable.
+	 */
+	private static function empty_answer(): ?array {
+		if ( null === self::$answers_work ) {
+			$records            = @dns_get_record( 'com.', DNS_NS ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			self::$answers_work = is_array( $records ) && array() !== $records;
+		}
+
+		return self::$answers_work ? array() : null;
 	}
 
 	/**
