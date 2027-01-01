@@ -31,6 +31,20 @@ ecehc_assert_same( 'ecom-email-health-check', isset( $ecehc_install['pluginData'
 ecehc_assert_same( 'wordpress.org/plugins', isset( $ecehc_install['pluginData']['resource'] ) ? $ecehc_install['pluginData']['resource'] : '', 'installs from wordpress.org' );
 ecehc_assert_same( true, isset( $ecehc_install['options']['activate'] ) ? $ecehc_install['options']['activate'] : null, 'activates the plugin' );
 
+// WooCommerce is installed and activated before the plugin, and the only PHP is the redirect cleanup.
+$ecehc_slugs = array();
+$ecehc_code  = array();
+foreach ( isset( $ecehc_bp['steps'] ) ? $ecehc_bp['steps'] : array() as $ecehc_step ) {
+	if ( isset( $ecehc_step['pluginData']['slug'] ) && ! empty( $ecehc_step['options']['activate'] ) ) {
+		$ecehc_slugs[] = $ecehc_step['pluginData']['slug'];
+	}
+	if ( isset( $ecehc_step['code'] ) ) {
+		$ecehc_code[] = $ecehc_step['code'];
+	}
+}
+ecehc_assert_same( array( 'woocommerce', 'ecom-email-health-check' ), $ecehc_slugs, 'activates WooCommerce, then the plugin' );
+ecehc_assert_same( array( "<?php require_once '/wordpress/wp-load.php'; delete_transient( '_wc_activation_redirect' );" ), $ecehc_code, 'runs only the activation redirect cleanup' );
+
 // No other external host: only the schema URL may appear as a URL.
 preg_match_all( '#https?://([^/"\s]+)#i', $ecehc_bp_raw, $ecehc_hosts );
 ecehc_assert_same( array( 'playground.wordpress.net' ), array_values( array_unique( $ecehc_hosts[1] ) ), 'no external host other than the schema' );

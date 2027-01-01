@@ -64,7 +64,7 @@ Re-run this on each WordPress beta/RC and on every WooCommerce major release, th
 
 ## Live preview (WordPress Playground)
 
-`.wordpress-org/blueprints/blueprint.json` powers the "Live Preview" button on the WordPress.org listing. It installs and activates WooCommerce and the released plugin from wordpress.org, then opens the Email Health Check page. It skips WooCommerce's setup wizard and its one-time activation redirect, which would otherwise take over the landing page. To try a branch's blueprint, open `https://playground.wordpress.net/#` followed by the base64 of the file. It always installs the released version, not the branch code.
+`.wordpress-org/blueprints/blueprint.json` powers the "Live Preview" button on the WordPress.org listing (shown only to committers until the preview is set to public in the plugin's Advanced view). It installs and activates WooCommerce and the released plugin from wordpress.org, then opens the Email Health Check page. It skips WooCommerce's setup wizard and its one-time activation redirect, which would otherwise take over the landing page. To try a branch's blueprint, open `https://playground.wordpress.net/#` followed by the base64 of the file. It always installs the released version, not the branch code.
 
 Seen in Playground with 1.14.1 (2027-01-01):
 
